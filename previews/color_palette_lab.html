@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Color Contrast Lab — Black Abyss &amp; Neon Green</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .sporty-italic {
+      font-family: "Arial Narrow", "Impact", "Helvetica Neue", sans-serif;
+      font-style: italic;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+    .sporty {
+      font-family: "Arial Narrow", "Impact", "Helvetica Neue", sans-serif;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+    .micro-grid {
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .pal-btn.active {
+      background: var(--foreground);
+      color: var(--background);
+      border-color: var(--foreground);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+  <div class="max-w-5xl mx-auto p-4 sm:p-6 space-y-5">
+
+    <!-- Header -->
+    <header class="pb-4 border-b border-[var(--border)] space-y-3">
+      <div>
+        <div class="text-xs font-mono uppercase tracking-widest text-[var(--muted-foreground)] mb-1">
+          Color Contrast Lab • Perbandingan Langsung
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
+          3 Opsi Palette: Black Abyss + Hijau Neon Terang + Gold
+        </h1>
+        <p class="text-sm text-[var(--muted-foreground)] mt-1">
+          Klik tiap opsi untuk membandingkan kontras &amp; energi visualnya langsung di atas frame 9:16 <em>anti-card</em>.
+        </p>
+      </div>
+
+      <!-- Palette Selector -->
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Pilih opsi warna">
+        <button data-pal="volt" class="pal-btn active px-3.5 py-1.5 rounded-md text-xs font-semibold border border-[var(--border)] cursor-pointer transition">
+          A. Volt Pitch (Rekomendasi)
+        </button>
+        <button data-pal="acid" class="pal-btn px-3.5 py-1.5 rounded-md text-xs font-semibold border border-[var(--border)] cursor-pointer transition">
+          B. Cyber Acid (Paling Mencolok)
+        </button>
+        <button data-pal="mint" class="pal-btn px-3.5 py-1.5 rounded-md text-xs font-semibold border border-[var(--border)] cursor-pointer transition">
+          C. Midnight Tactical (Hint Navy)
+        </button>
+      </div>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left: Live 9:16 High-Contrast Mockup -->
+      <div class="lg:col-span-5 flex flex-col items-center">
+        <div id="stage"
+             class="relative w-full max-w-[320px] rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl micro-grid select-none transition-colors duration-300"
+             style="height: 556px; background: radial-gradient(circle at 50% 30%, #0A1412 0%, #030608 55%, #010203 100%);">
+
+          <!-- Subtle neon rim glow behind subject -->
+          <div id="rim-glow"
+               class="absolute top-24 left-1/2 -translate-x-1/2 w-56 h-56 rounded-full blur-[70px] opacity-20 pointer-events-none transition-colors duration-300"
+               style="background: #00FF85;"></div>
+
+          <!-- Top HUD -->
+          <div class="relative z-20 px-4 pt-3.5 flex items-center justify-between text-[9px] font-mono tracking-wider">
+            <span class="flex items-center gap-1.5" style="color: #FFFFFF;">
+              <span id="hud-dot" class="w-1.5 h-1.5 rounded-full" style="background: #00FF85; box-shadow: 0 0 8px #00FF85;"></span>
+              ARSIP BOLA
+            </span>
+            <span id="hud-badge" class="px-2 py-0.5 rounded-full font-bold" style="background: rgba(255,255,255,0.06); color: #F5C542; border: 1px solid rgba(245,197,66,0.4);">
+              ● DATA // 1927
+            </span>
+          </div>
+          <!-- Progress bar -->
+          <div class="relative z-20 px-4 pt-2 flex gap-1">
+            <div id="prog-1" class="h-0.5 flex-1 rounded-full" style="background: #00FF85;"></div>
+            <div id="prog-2" class="h-0.5 flex-1 rounded-full" style="background: #00FF85;"></div>
+            <div id="prog-3" class="h-0.5 flex-1 rounded-full" style="background: #F5C542;"></div>
+            <div class="h-0.5 flex-1 rounded-full" style="background: rgba(255,255,255,0.14);"></div>
+          </div>
+
+          <!-- Headline + Giant Background Number -->
+          <div class="relative z-10 px-4 pt-4 text-center">
+            <div class="text-[9px] font-mono uppercase tracking-[0.26em]" style="color: #9AA8BC;">
+              REKOR &amp; DOMINASI
+            </div>
+            <div id="hero-word" class="sporty-italic text-[40px] font-black leading-[0.92] mt-0.5 transition-all duration-300"
+                 style="color: #FFFFFF; text-shadow: 0 0 24px rgba(0,255,133,0.35);">
+              TAHKLUKKAN
+            </div>
+          </div>
+
+          <!-- Anti-Card Hero Composition: Giant Type + Cutout + Open Ring + Alert Chips -->
+          <div class="relative z-10 h-[310px] mt-1">
+            <!-- Giant glowing number behind subject -->
+            <div id="giant-num"
+                 class="absolute top-2 left-1/2 -translate-x-1/2 sporty text-[138px] font-black leading-none tracking-tighter transition-colors duration-300"
+                 style="color: #00FF85; text-shadow: 0 0 40px rgba(0,255,133,0.28);">
+              201
+            </div>
+
+            <!-- Cutout silhouette overlapping giant number -->
+            <svg viewBox="0 0 200 220" class="absolute bottom-2 left-1/2 -translate-x-1/2 w-48 h-52 z-10" aria-hidden="true">
+              <defs>
+                <linearGradient id="bodyFade" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#1A222C" />
+                  <stop offset="85%" stop-color="#05080D" />
+                  <stop offset="100%" stop-color="#010203" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <circle cx="100" cy="48" r="22" fill="url(#bodyFade)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+              <path d="M56 218 L66 96 C68 80 82 74 100 74 C118 74 132 80 134 96 L144 218 Z"
+                    fill="url(#bodyFade)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+              <text x="100" y="138" text-anchor="middle" fill="#9AA8BC" font-size="9" font-family="monospace">CUTOUT</text>
+              <text x="100" y="150" text-anchor="middle" fill="#9AA8BC" font-size="8" font-family="monospace">PEMAIN</text>
+            </svg>
+
+            <!-- Left floating Open Ring (Gold) -->
+            <div class="absolute top-28 left-3.5 z-20 flex items-center justify-center w-16 h-16">
+              <svg viewBox="0 0 70 70" class="absolute inset-0">
+                <circle cx="35" cy="35" r="29" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+                <circle id="ring-gold" cx="35" cy="35" r="29" fill="none" stroke="#F5C542" stroke-width="3"
+                        stroke-dasharray="145 50" stroke-linecap="round" transform="rotate(-90 35 35)"/>
+              </svg>
+              <div class="text-center">
+                <div id="val-gold" class="sporty text-xl font-black leading-none" style="color: #F5C542;">8×</div>
+                <div class="text-[7px] font-mono uppercase" style="color: #FFFFFF;">TROFI</div>
+              </div>
+            </div>
+
+            <!-- Right floating stat (Neon) -->
+            <div class="absolute top-32 right-4 z-20 text-right">
+              <div id="val-neon" class="sporty-italic text-3xl font-black leading-none" style="color: #00FF85;">84%</div>
+              <div class="text-[8px] font-mono uppercase" style="color: #E2E8F0;">WIN RATE</div>
+            </div>
+
+            <!-- Situational Mini Signals: Red & Yellow (bottom flanks) -->
+            <div class="absolute bottom-6 left-4 z-20 flex items-center gap-1.5">
+              <span id="dot-red" class="w-2 h-2 rounded-full" style="background: #FF3B47; box-shadow: 0 0 8px #FF3B47;"></span>
+              <span class="text-[9px] font-mono font-bold" style="color: #FF3B47;">3 MERAH</span>
+            </div>
+            <div class="absolute bottom-6 right-4 z-20 flex items-center gap-1.5">
+              <span class="text-[9px] font-mono font-bold" style="color: #FFD60A;">14 KUNING</span>
+              <span id="dot-yellow" class="w-2 h-2 rounded-full" style="background: #FFD60A; box-shadow: 0 0 8px #FFD60A;"></span>
+            </div>
+          </div>
+
+          <!-- Tug-of-war mini comparison strip (borderless) -->
+          <div class="relative z-20 px-5 pt-2">
+            <div class="flex justify-between text-[9px] font-mono font-bold mb-1">
+              <span id="bar-lbl-l" style="color: #00FF85;">KANDANG 71%</span>
+              <span style="color: #9AA8BC;">29% TANDANG</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full overflow-hidden flex" style="background: rgba(255,255,255,0.12);">
+              <div id="bar-fill" class="h-full transition-colors duration-300" style="width: 71%; background: #00FF85;"></div>
+              <div id="bar-gold" class="h-full transition-colors duration-300" style="width: 6%; background: #F5C542;"></div>
+            </div>
+          </div>
+
+          <!-- Subtitle Safe Zone -->
+          <div class="absolute bottom-5 inset-x-4 z-30 flex justify-center">
+            <div class="px-3.5 py-2 rounded-xl text-center" style="background: rgba(0,0,0,0.82); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.12);">
+              <p id="sub-line" class="text-[12px] font-bold leading-snug" style="color: #FFFFFF;">
+                Di atas lapangan ini, <span style="color: #00FF85;">angka tak pernah bohong</span>
+              </p>
+            </div>
+          </div>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-2 text-center">
+          Perhatikan bagaimana <strong>Black Abyss</strong> membuat hijau neon, gold, merah &amp; kuning langsung "menyala" tanpa norak.
+        </p>
+      </div>
+
+      <!-- Right: Swatches & Expert Notes -->
+      <div class="lg:col-span-7 space-y-4">
+
+        <!-- Active Palette Swatches -->
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]" id="pal-tag">
+                Opsi A • Rekomendasi Utama
+              </div>
+              <h2 class="text-lg font-bold mt-0.5" id="pal-name">Volt Pitch</h2>
+            </div>
+            <span class="px-2 py-0.5 rounded text-xs font-mono bg-[var(--content)] border border-[var(--border)]" id="pal-vibe">
+              Broadcast / Elegan
+            </span>
+          </div>
+          <p class="text-sm text-[var(--muted-foreground)] leading-relaxed" id="pal-desc"></p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1" id="swatches"></div>
+        </section>
+
+        <!-- Why it works / Golden Contrast Rules -->
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-2.5 text-xs">
+          <div class="font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+            Aturan Agar Neon Terang Tetap Elegan (Tidak Sakit Mata)
+          </div>
+          <ul class="space-y-1.5 text-[var(--muted-foreground)] leading-relaxed list-disc pl-4">
+            <li><strong>Base harus benar-benar gelap:</strong> Pakai <em>Black Abyss</em> (<code>#020406</code>–<code>#070B12</code>), jangan abu-abu gelap atau navy terlalu terang, supaya hijau neon muncul seperti lampu sorot stadion.</li>
+            <li><strong>Aturan 1 Hero Glow:</strong> Dalam 1 frame, beri efek <em>glow</em> halus hanya pada 1 fokus utama (angka raksasa <em>atau</em> garis taktik aktif). Teks lain tetap putih tajam (<code>#FFFFFF</code>).</li>
+            <li><strong>Pembagian peran warna yang disiplin:</strong>
+              <strong>Hijau Neon</strong> = data positif/taktik/Surabaya •
+              <strong>Gold</strong> = sejarah/trofi/legenda •
+              <strong>Merah</strong> = bahaya/kartu merah/cedera/celah •
+              <strong>Kuning</strong> = peringatan/kartu kuning/momen transisi.
+            </li>
+            <li><strong>Performa kontras HP:</strong> Teks putih murni (<code>#FFFFFF</code>) dan hijau neon terang di atas hitam abyss memberi rasio kontras di atas <strong>14:1</strong> — tetap jelas meski ditonton di layar HP di luar ruangan.</li>
+          </ul>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const palettes = {
+      volt: {
+        tag: 'Opsi A • Rekomendasi Utama',
+        name: 'Volt Pitch',
+        vibe: 'Broadcast / Modern',
+        desc: 'Perpaduan hitam abyss (#020406) dengan hijau emerald neon (#00FF85) yang tajam seperti lampu laser lapangan malam, dipasangkan dengan champagne gold (#F5C542). Paling seimbang antara "mencolok mata" dan "elegan kelas dokumenter".',
+        bg: 'radial-gradient(circle at 50% 30%, #0A1612 0%, #030608 55%, #010203 100%)',
+        neon: '#00FF85',
+        gold: '#F5C542',
+        red: '#FF3B47',
+        yellow: '#FFD60A',
+        baseHex: '#020406',
+        surfaceHex: '#081014',
+        mutedHex: '#9AA8BC',
+        glowRgba: 'rgba(0,255,133,0.32)'
+      },
+      acid: {
+        tag: 'Opsi B • Paling Agresif & Scroll-Stopper',
+        name: 'Cyber Acid',
+        vibe: 'Energik / Street Sport',
+        desc: 'Hitam obsidian murni (#000000) dengan hijau acid volt (#39FF14) yang paling menyala di feed TikTok/Reels. Dipasangkan gold metalik (#D4AF37) agar tetap berkelas saat membahas trofi & sejarah.',
+        bg: 'radial-gradient(circle at 50% 30%, #0A1406 0%, #040604 55%, #000000 100%)',
+        neon: '#39FF14',
+        gold: '#D4AF37',
+        red: '#FF2E55',
+        yellow: '#FFC400',
+        baseHex: '#000000',
+        surfaceHex: '#0A0D10',
+        mutedHex: '#A3B1C6',
+        glowRgba: 'rgba(57,255,20,0.3)'
+      },
+      mint: {
+        tag: 'Opsi C • Hint Navy untuk Aura AI/JARVIS',
+        name: 'Midnight Tactical',
+        vibe: 'Futuristik / Analitik',
+        desc: 'Menyisakan sedikit sekali nuansa biru navy sangat gelap (#02060D) agar aura AI/JARVIS tetap terasa, lalu dinaikkan kontrasnya dengan hijau laser mint (#14FF9F) dan royal gold (#F2C94C).',
+        bg: 'radial-gradient(circle at 50% 30%, #071923 0%, #030812 55%, #010308 100%)',
+        neon: '#14FF9F',
+        gold: '#F2C94C',
+        red: '#FF4557',
+        yellow: '#FACC15',
+        baseHex: '#02060D',
+        surfaceHex: '#08111F',
+        mutedHex: '#94A3B8',
+        glowRgba: 'rgba(20,255,159,0.3)'
+      }
+    };
+
+    const btns = document.querySelectorAll('.pal-btn');
+
+    function applyPalette(key) {
+      const p = palettes[key];
+      btns.forEach(b => b.classList.toggle('active', b.dataset.pal === key));
+
+      document.getElementById('stage').style.background = p.bg;
+      document.getElementById('rim-glow').style.background = p.neon;
+      document.getElementById('hud-dot').style.background = p.neon;
+      document.getElementById('hud-dot').style.boxShadow = `0 0 8px ${p.neon}`;
+      document.getElementById('hud-badge').style.color = p.gold;
+      document.getElementById('hud-badge').style.borderColor = `${p.gold}66`;
+
+      document.getElementById('prog-1').style.background = p.neon;
+      document.getElementById('prog-2').style.background = p.neon;
+      document.getElementById('prog-3').style.background = p.gold;
+
+      document.getElementById('hero-word').style.textShadow = `0 0 24px ${p.glowRgba}`;
+      document.getElementById('giant-num').style.color = p.neon;
+      document.getElementById('giant-num').style.textShadow = `0 0 42px ${p.glowRgba}`;
+      document.getElementById('ring-gold').setAttribute('stroke', p.gold);
+      document.getElementById('val-gold').style.color = p.gold;
+      document.getElementById('val-neon').style.color = p.neon;
+
+      document.getElementById('dot-red').style.background = p.red;
+      document.getElementById('dot-red').style.boxShadow = `0 0 8px ${p.red}`;
+      document.getElementById('dot-red').nextElementSibling.style.color = p.red;
+      document.getElementById('dot-yellow').style.background = p.yellow;
+      document.getElementById('dot-yellow').style.boxShadow = `0 0 8px ${p.yellow}`;
+      document.getElementById('dot-yellow').previousElementSibling.style.color = p.yellow;
+
+      document.getElementById('bar-lbl-l').style.color = p.neon;
+      document.getElementById('bar-fill').style.background = p.neon;
+      document.getElementById('bar-gold').style.background = p.gold;
+      document.getElementById('sub-line').innerHTML = `Di atas lapangan ini, <span style="color:${p.neon};">angka tak pernah bohong</span>`;
+
+      document.getElementById('pal-tag').textContent = p.tag;
+      document.getElementById('pal-name').textContent = p.name;
+      document.getElementById('pal-vibe').textContent = p.vibe;
+      document.getElementById('pal-desc').textContent = p.desc;
+
+      const items = [
+        ['Black Abyss (Base)', p.baseHex, '60% Canvas'],
+        ['Primary Neon Green', p.neon, 'Data / Taktik'],
+        ['Elegant Gold', p.gold, 'Sejarah / Trofi'],
+        ['Alert Red', p.red, 'Bahaya / Kartu Merah'],
+        ['Warning Yellow', p.yellow, 'Peringatan / Kuning'],
+        ['Crisp White / Ash', '#FFFFFF', 'Teks Utama & Sub']
+      ];
+      document.getElementById('swatches').innerHTML = items.map(([label, hex, role]) => `
+        <div class="space-y-1.5">
+          <div class="h-10 rounded-md border border-[var(--border)]" style="background:${hex};"></div>
+          <div class="text-xs font-semibold leading-tight">${label}</div>
+          <div class="text-[11px] font-mono text-[var(--muted-foreground)]">${hex} • ${role}</div>
+        </div>
+      `).join('');
+    }
+
+    btns.forEach(b => b.addEventListener('click', () => applyPalette(b.dataset.pal)));
+    applyPalette('volt');
+  </script>
+</body>
+</html>

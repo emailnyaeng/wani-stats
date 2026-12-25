@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5 Layout Pattern Anti-Card — Visual Guideline</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .sporty {
+      font-family: "Arial Narrow", "Impact", "Helvetica Neue", sans-serif;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+    .sporty-italic {
+      font-family: "Arial Narrow", "Impact", "Helvetica Neue", sans-serif;
+      font-style: italic;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+    }
+    .outline-num {
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(16, 185, 129, 0.85);
+    }
+    .pattern-grid {
+      background-image:
+        linear-gradient(to right, rgba(148,180,224,0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148,180,224,0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .tab-btn.active {
+      background: #10B981;
+      color: #040914;
+      border-color: #10B981;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+  <div class="max-w-5xl mx-auto p-4 sm:p-6 space-y-5">
+
+    <!-- Header -->
+    <header class="pb-4 border-b border-[var(--border)] space-y-3">
+      <div>
+        <div class="text-xs font-mono uppercase tracking-widest text-[var(--muted-foreground)] mb-1">
+          Visual Guideline v3 • Layout Architecture (Anti-Card)
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
+          5 Pola Komposisi Tanpa Kotak / Card Kaku
+        </h1>
+        <p class="text-sm text-[var(--muted-foreground)] mt-1">
+          Sintesis dari 5 foto referensi kamu + panggung taktik 3D. Fokus pada <strong>kedalaman layer (Z-depth), tipografi raksasa, garis konektor presisi, dan data mengambang</strong>.
+        </p>
+      </div>
+
+      <!-- Pattern Selector -->
+      <div class="flex flex-wrap gap-1.5" id="tabs">
+        <button data-p="1" class="tab-btn active px-3 py-1.5 rounded-md text-xs font-semibold border border-[var(--border)] cursor-pointer transition">
+          1. Radial Emblem
+        </button>
+        <button data-p="2" class="tab-btn px-3 py-1.5 rounded-md text-xs font-semibold border border-[var(--border)] cursor-pointer transition">
+          2. Open Ring &amp; Ribbon
+        </button>
+        <button data-p="3" class="tab-btn px-3 py-1.5 rounded-md text-xs font-semibold border border-[var(--border)] cursor-pointer transition">
+          3. Forensic Callout
+        </button>
+        <button data-p="4" class="tab-btn px-3 py-1.5 rounded-md text-xs font-semibold border border-[var(--border)] cursor-pointer transition">
+          4. Giant Type Stack
+        </button>
+        <button data-p="5" class="tab-btn px-3 py-1.5 rounded-md text-xs font-semibold border border-[var(--border)] cursor-pointer transition">
+          5. Photo + Radar Web
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Showcase -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- 9:16 Wireframe Composition -->
+      <div class="lg:col-span-5 flex flex-col items-center">
+        <div class="relative w-full max-w-[320px] rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl pattern-grid select-none"
+             style="height: 568px; background: radial-gradient(circle at 50% 35%, #0E2247 0%, #071126 55%, #03060E 100%);">
+
+          <!-- Persistent minimal top HUD -->
+          <div class="relative z-30 flex items-center justify-between px-4 pt-3.5 text-[9px] font-mono tracking-wider" style="color:#8EA7CC;">
+            <span>● ARSIP BOLA</span>
+            <span id="hud-mode" style="color:#10B981;">LAYOUT_01 // RADIAL</span>
+          </div>
+          <div class="relative z-30 px-4 pt-1.5 flex gap-1">
+            <div class="h-0.5 flex-1 rounded-full" style="background:#10B981;"></div>
+            <div class="h-0.5 flex-1 rounded-full" style="background:#10B981;"></div>
+            <div class="h-0.5 flex-1 rounded-full" style="background:rgba(148,180,224,0.2);"></div>
+            <div class="h-0.5 flex-1 rounded-full" style="background:rgba(148,180,224,0.2);"></div>
+          </div>
+
+          <!-- PATTERN 1: RADIAL EMBLEM (Agüero 201 ref) -->
+          <div id="p-1" class="pat-layer absolute inset-0 pt-14 flex flex-col items-center justify-center">
+            <!-- Watermark circle/crest -->
+            <div class="w-64 h-64 rounded-full border-2 border-dashed flex items-center justify-center relative"
+                 style="border-color: rgba(16,185,129,0.22);">
+              <div class="w-52 h-52 rounded-full border" style="border-color: rgba(148,180,224,0.12);"></div>
+            </div>
+            <!-- Giant Number BEHIND cutout -->
+            <div class="absolute top-36 sporty text-[128px] font-black leading-none tracking-tighter z-10"
+                 style="color: rgba(16,185,129,0.9);">
+              201
+            </div>
+            <!-- Player Cutout Silhouette (overlaps number!) -->
+            <svg viewBox="0 0 220 260" class="absolute top-36 w-56 h-64 z-20 drop-shadow-2xl" aria-hidden="true">
+              <defs>
+                <linearGradient id="cut1" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#1E293B" />
+                  <stop offset="100%" stop-color="#050914" />
+                </linearGradient>
+              </defs>
+              <!-- Outstretched arms -->
+              <path d="M10 92 L78 106 L88 188 L132 188 L142 106 L210 92 L205 110 L146 128 L138 258 L82 258 L74 128 L15 110 Z" fill="url(#cut1)" stroke="rgba(16,185,129,0.45)" stroke-width="1.2"/>
+              <circle cx="110" cy="74" r="21" fill="url(#cut1)" stroke="rgba(16,185,129,0.45)" stroke-width="1.2"/>
+              <text x="110" y="160" text-anchor="middle" fill="#94A3B8" font-size="9" font-family="monospace">CUTOUT</text>
+              <text x="110" y="172" text-anchor="middle" fill="#94A3B8" font-size="8" font-family="monospace">DI DEPAN ANGKA</text>
+            </svg>
+            <!-- Floating Radial Stats (NO BOXES!) -->
+            <div class="absolute top-20 left-5 z-20 text-left">
+              <div class="sporty-italic text-2xl font-black leading-none" style="color:#10B981;">12</div>
+              <div class="text-[9px] font-mono uppercase" style="color:#CBD5E1;">Hat-tricks</div>
+            </div>
+            <div class="absolute top-16 left-1/2 -translate-x-1/2 z-20 text-center">
+              <div class="sporty-italic text-2xl font-black leading-none" style="color:#F8FAFC;">293</div>
+              <div class="text-[9px] font-mono uppercase" style="color:#CBD5E1;">Pertandingan</div>
+            </div>
+            <div class="absolute top-20 right-5 z-20 text-right">
+              <div class="sporty-italic text-2xl font-black leading-none" style="color:#10B981;">0.69</div>
+              <div class="text-[9px] font-mono uppercase" style="color:#CBD5E1;">Rasio Gol</div>
+            </div>
+            <div class="absolute bottom-40 left-4 z-20 text-left">
+              <div class="sporty-italic text-2xl font-black leading-none" style="color:#F5B942;">42</div>
+              <div class="text-[9px] font-mono uppercase" style="color:#CBD5E1;">Penalti</div>
+            </div>
+            <div class="absolute bottom-40 right-4 z-20 text-right">
+              <div class="sporty-italic text-2xl font-black leading-none" style="color:#F5B942;">147</div>
+              <div class="text-[9px] font-mono uppercase" style="color:#CBD5E1;">Kaki Kanan</div>
+            </div>
+            <!-- Borderless bottom breakdown row -->
+            <div class="absolute bottom-20 inset-x-4 z-20 grid grid-cols-4 gap-1 text-center pt-2 border-t"
+                 style="border-color: rgba(148,180,224,0.18);">
+              <div><div class="text-[8px] font-mono" style="color:#8EA7CC;">LIGA</div><div class="sporty text-sm font-black" style="color:#10B981;">143</div></div>
+              <div><div class="text-[8px] font-mono" style="color:#8EA7CC;">UCL</div><div class="sporty text-sm font-black" style="color:#F8FAFC;">29</div></div>
+              <div><div class="text-[8px] font-mono" style="color:#8EA7CC;">PIALA</div><div class="sporty text-sm font-black" style="color:#F8FAFC;">16</div></div>
+              <div><div class="text-[8px] font-mono" style="color:#8EA7CC;">LAIN</div><div class="sporty text-sm font-black" style="color:#F8FAFC;">13</div></div>
+            </div>
+          </div>
+
+          <!-- PATTERN 2: OPEN RING GAUGES & RIBBON (Maguire ref) -->
+          <div id="p-2" class="pat-layer hidden absolute inset-0 pt-14">
+            <div class="text-center text-[10px] font-mono tracking-[0.4em] uppercase" style="color:#E2E8F0;">
+              N A M A &nbsp; P E M A I N
+            </div>
+            <!-- Cutout silhouette centered -->
+            <svg viewBox="0 0 180 280" class="absolute bottom-24 left-1/2 -translate-x-1/2 w-52 h-80 z-10" aria-hidden="true">
+              <circle cx="90" cy="48" r="24" fill="#1E293B" stroke="rgba(226,232,240,0.28)" stroke-width="1.2"/>
+              <path d="M52 276 L58 100 C60 80 72 74 90 74 C108 74 120 80 122 100 L128 276 Z" fill="#0B3B2E" stroke="rgba(16,185,129,0.55)" stroke-width="1.4"/>
+              <text x="90" y="148" text-anchor="middle" fill="#6EE7B7" font-size="9" font-family="monospace">SELECTIVE</text>
+              <text x="90" y="160" text-anchor="middle" fill="#6EE7B7" font-size="9" font-family="monospace">COLOR JERSEY</text>
+            </svg>
+            <!-- Open Ring Gauges -->
+            <div class="absolute top-24 left-5 z-20 flex items-center justify-center w-20 h-20">
+              <svg viewBox="0 0 80 80" class="absolute inset-0">
+                <circle cx="40" cy="40" r="34" fill="none" stroke="#10B981" stroke-width="2.5" stroke-dasharray="165 60" stroke-linecap="round" transform="rotate(-110 40 40)"/>
+              </svg>
+              <div class="text-center">
+                <div class="sporty text-3xl font-black leading-none" style="color:#F8FAFC;">52</div>
+                <div class="text-[7px] font-mono uppercase" style="color:#10B981;">LAGA</div>
+              </div>
+            </div>
+            <div class="absolute top-28 right-5 z-20 flex items-center justify-center w-20 h-20">
+              <svg viewBox="0 0 80 80" class="absolute inset-0">
+                <circle cx="40" cy="40" r="34" fill="none" stroke="#10B981" stroke-width="2.5" stroke-dasharray="150 70" stroke-linecap="round" transform="rotate(-70 40 40)"/>
+              </svg>
+              <div class="text-center">
+                <div class="sporty text-3xl font-black leading-none" style="color:#F8FAFC;">36</div>
+                <div class="text-[7px] font-mono uppercase" style="color:#10B981;">TEKEL</div>
+              </div>
+            </div>
+            <div class="absolute top-56 left-4 z-20 flex items-center justify-center w-24 h-24">
+              <svg viewBox="0 0 90 90" class="absolute inset-0">
+                <circle cx="45" cy="45" r="38" fill="none" stroke="#F5B942" stroke-width="2.5" stroke-dasharray="180 65" stroke-linecap="round" transform="rotate(-95 45 45)"/>
+              </svg>
+              <div class="text-center">
+                <div class="sporty text-4xl font-black leading-none" style="color:#F8FAFC;">23</div>
+                <div class="text-[7px] font-mono uppercase" style="color:#F5B942;">CLEAN SHEET</div>
+              </div>
+            </div>
+            <div class="absolute top-60 right-4 z-20 text-right">
+              <div class="sporty text-4xl font-black leading-none" style="color:#F8FAFC;">87%</div>
+              <div class="mt-1 px-1.5 py-0.5 text-[8px] font-mono uppercase font-bold" style="background:#10B981; color:#040914;">AKURASI UMPAN</div>
+            </div>
+            <!-- Anchor Horizontal Ribbon (crosses behind torso) -->
+            <div class="absolute bottom-24 inset-x-0 z-0 h-11 flex items-center justify-between px-4"
+                 style="background: #10B981; color:#040914;">
+              <div class="flex items-center gap-1.5">
+                <span class="sporty text-2xl font-black">4662</span>
+                <span class="text-[7px] font-mono font-bold leading-tight uppercase">MENIT<br/>MAIN</span>
+              </div>
+              <div class="text-right text-[8px] font-mono font-bold leading-tight uppercase">
+                KAPTEN<br/>SEJAK 2020
+              </div>
+            </div>
+          </div>
+
+          <!-- PATTERN 3: FORENSIC CALLOUT LINES (Dembélé Injuries ref) -->
+          <div id="p-3" class="pat-layer hidden absolute inset-0 pt-14">
+            <div class="text-center px-4">
+              <div class="sporty text-2xl font-black leading-none" style="color:#F5B942;">REKAM JEJAK</div>
+              <div class="text-[9px] font-mono uppercase tracking-widest mt-0.5" style="color:#EF4444;">INVESTIGASI POIN KUNCI</div>
+            </div>
+            <!-- Hollow outlined comparison numbers -->
+            <div class="flex items-center justify-between px-5 mt-3">
+              <div class="flex items-center gap-1.5">
+                <span class="sporty outline-num text-4xl font-black leading-none">67</span>
+                <span class="text-[8px] font-mono leading-tight uppercase" style="color:#CBD5E1;">MAIN</span>
+              </div>
+              <div class="flex items-center gap-1.5 text-right">
+                <span class="text-[8px] font-mono leading-tight uppercase" style="color:#FCA5A5;">ABSEN</span>
+                <span class="sporty text-4xl font-black leading-none" style="color:transparent; -webkit-text-stroke:1.5px #EF4444;">46</span>
+              </div>
+            </div>
+            <!-- Full-body / Object Silhouette + 90-degree Connector Callouts -->
+            <svg viewBox="0 0 320 340" class="w-full h-[340px] mt-1" aria-hidden="true">
+              <!-- Center silhouette -->
+              <circle cx="160" cy="48" r="18" fill="#1E293B" stroke="rgba(148,180,224,0.35)" stroke-width="1.2"/>
+              <path d="M134 156 L140 78 C142 68 150 64 160 64 C170 64 178 68 180 78 L186 156 L178 272 L162 272 L160 186 L158 272 L142 272 Z"
+                    fill="#111E36" stroke="rgba(148,180,224,0.35)" stroke-width="1.2"/>
+              <!-- Callout 1: Top right -->
+              <circle cx="176" cy="148" r="6" fill="none" stroke="#EF4444" stroke-width="1.8"/>
+              <circle cx="176" cy="148" r="2.5" fill="#EF4444"/>
+              <polyline points="182,148 214,148 214,114 230,114" fill="none" stroke="#EF4444" stroke-width="1.5"/>
+              <text x="234" y="108" fill="#F8FAFC" font-size="9" font-family="monospace" font-weight="bold">TITIK A</text>
+              <text x="234" y="122" fill="#EF4444" font-size="16" font-family="sans-serif" font-weight="900">12×</text>
+
+              <!-- Callout 2: Mid left -->
+              <circle cx="144" cy="186" r="6" fill="none" stroke="#10B981" stroke-width="1.8"/>
+              <circle cx="144" cy="186" r="2.5" fill="#10B981"/>
+              <polyline points="138,186 102,186 102,164 84,164" fill="none" stroke="#10B981" stroke-width="1.5"/>
+              <text x="78" y="158" text-anchor="end" fill="#F8FAFC" font-size="9" font-family="monospace" font-weight="bold">TITIK B</text>
+              <text x="78" y="172" text-anchor="end" fill="#10B981" font-size="16" font-family="sans-serif" font-weight="900">29×</text>
+
+              <!-- Callout 3: Lower right -->
+              <circle cx="171" cy="252" r="6" fill="none" stroke="#F5B942" stroke-width="1.8"/>
+              <circle cx="171" cy="252" r="2.5" fill="#F5B942"/>
+              <polyline points="177,252 216,252 216,232 232,232" fill="none" stroke="#F5B942" stroke-width="1.5"/>
+              <text x="236" y="226" fill="#F8FAFC" font-size="9" font-family="monospace" font-weight="bold">TITIK C</text>
+              <text x="236" y="240" fill="#F5B942" font-size="16" font-family="sans-serif" font-weight="900">5×</text>
+            </svg>
+          </div>
+
+          <!-- PATTERN 4: ASYMMETRIC GIANT TYPE STACK (Leipzig Openda ref) -->
+          <div id="p-4" class="pat-layer hidden absolute inset-0 pt-14">
+            <!-- Left colossal column -->
+            <div class="absolute left-5 top-20 z-10 flex flex-col gap-6">
+              <div>
+                <div class="sporty-italic text-[74px] font-black leading-[0.82]" style="color:#F8FAFC;">50</div>
+                <div class="text-[9px] font-mono uppercase tracking-wider mt-1" style="color:#10B981;">PENAMPILAN</div>
+              </div>
+              <div>
+                <div class="sporty-italic text-[74px] font-black leading-[0.82]" style="color:#10B981;">30</div>
+                <div class="text-[9px] font-mono uppercase tracking-wider mt-1" style="color:#E2E8F0;">GOL DICETAK</div>
+              </div>
+              <div>
+                <div class="sporty-italic text-[74px] font-black leading-[0.82]" style="color:#F8FAFC;">14</div>
+                <div class="text-[9px] font-mono uppercase tracking-wider mt-1" style="color:#F5B942;">ASSIST</div>
+              </div>
+            </div>
+            <!-- Right cutout physically crossing in front/edge of numbers -->
+            <svg viewBox="0 0 200 420" class="absolute right-0 bottom-14 w-52 h-[420px] z-20" aria-hidden="true">
+              <circle cx="122" cy="70" r="30" fill="#1E293B" stroke="rgba(16,185,129,0.5)" stroke-width="1.4"/>
+              <!-- Arm pointing over left column -->
+              <path d="M18 228 L104 196 L112 224 L26 244 Z" fill="#1E293B" stroke="rgba(16,185,129,0.6)" stroke-width="1.3"/>
+              <!-- Torso -->
+              <path d="M72 418 L82 146 C86 116 102 108 126 108 C154 108 172 118 178 148 L194 418 Z"
+                    fill="#0D1F38" stroke="rgba(16,185,129,0.4)" stroke-width="1.4"/>
+              <text x="134" y="290" text-anchor="middle" fill="#94A3B8" font-size="9" font-family="monospace">OVERLAP</text>
+              <text x="134" y="303" text-anchor="middle" fill="#94A3B8" font-size="8" font-family="monospace">TANGAN / OBJEK</text>
+            </svg>
+          </div>
+
+          <!-- PATTERN 5: FULL-BLEED PHOTO + RADAR WEB (Ajax Rasmussen ref) -->
+          <div id="p-5" class="pat-layer hidden absolute inset-0 pt-14">
+            <!-- Atmospheric dark photo base -->
+            <div class="absolute inset-x-0 top-12 bottom-0 opacity-35"
+                 style="background: radial-gradient(circle at 68% 36%, #1D4E42 0%, #0A1B33 50%, #03060E 100%);"></div>
+            <div class="relative z-10 px-5 pt-2">
+              <div class="sporty text-3xl font-black leading-[0.9]" style="color:#F8FAFC;">MATCH</div>
+              <div class="sporty-italic text-3xl font-black leading-[0.9]" style="color:#10B981;">STATS</div>
+              <div class="text-[10px] font-mono mt-1" style="color:#CBD5E1;">vs Lawan Klasik • 90'</div>
+            </div>
+            <!-- Transparent Radar Polygon layered right over photo -->
+            <svg viewBox="0 0 320 320" class="relative z-20 w-full h-[310px] mt-4" aria-hidden="true">
+              <!-- Outer hex grid -->
+              <polygon points="160,55 245,105 245,205 160,255 75,205 75,105" fill="none" stroke="rgba(226,232,240,0.2)" stroke-width="1"/>
+              <polygon points="160,90 215,122 215,188 160,220 105,188 105,122" fill="none" stroke="rgba(226,232,240,0.16)" stroke-width="1"/>
+              <polygon points="160,125 186,140 186,170 160,185 134,170 134,140" fill="none" stroke="rgba(226,232,240,0.14)" stroke-width="1"/>
+              <!-- Data polygon -->
+              <polygon points="160,74 236,112 222,196 160,228 102,190 80,108"
+                       fill="rgba(16,185,129,0.18)" stroke="#10B981" stroke-width="2.2"/>
+              <!-- Vertex dots -->
+              <circle cx="160" cy="74" r="4" fill="#10B981"/>
+              <circle cx="236" cy="112" r="4" fill="#10B981"/>
+              <circle cx="222" cy="196" r="4" fill="#10B981"/>
+              <circle cx="160" cy="228" r="4" fill="#10B981"/>
+              <circle cx="102" cy="190" r="4" fill="#10B981"/>
+              <circle cx="80" cy="108" r="4" fill="#10B981"/>
+              <!-- Floating data labels (no cards!) -->
+              <text x="160" y="34" text-anchor="middle" fill="#F8FAFC" font-size="18" font-weight="900">9</text>
+              <text x="160" y="46" text-anchor="middle" fill="#CBD5E1" font-size="8" font-family="monospace">SENTUHAN</text>
+
+              <text x="58" y="96" text-anchor="end" fill="#10B981" font-size="18" font-weight="900">100%</text>
+              <text x="58" y="108" text-anchor="end" fill="#CBD5E1" font-size="8" font-family="monospace">AKURASI</text>
+
+              <text x="256" y="102" text-anchor="start" fill="#F8FAFC" font-size="18" font-weight="900">1</text>
+              <text x="256" y="114" text-anchor="start" fill="#CBD5E1" font-size="8" font-family="monospace">ON TARGET</text>
+
+              <text x="242" y="210" text-anchor="start" fill="#F5B942" font-size="18" font-weight="900">1</text>
+              <text x="242" y="222" text-anchor="start" fill="#CBD5E1" font-size="8" font-family="monospace">GOL</text>
+
+              <text x="80" y="210" text-anchor="end" fill="#F8FAFC" font-size="18" font-weight="900">2</text>
+              <text x="80" y="222" text-anchor="end" fill="#CBD5E1" font-size="8" font-family="monospace">DUEL UDARA</text>
+
+              <text x="160" y="280" text-anchor="middle" fill="#F8FAFC" font-size="18" font-weight="900">16'</text>
+              <text x="160" y="292" text-anchor="middle" fill="#CBD5E1" font-size="8" font-family="monospace">MENIT</text>
+            </svg>
+          </div>
+
+          <!-- Persistent minimal floating subtitle pill -->
+          <div class="absolute bottom-5 inset-x-4 z-30 flex justify-center pointer-events-none">
+            <div class="px-3 py-1.5 rounded-lg text-center" style="background: rgba(3,6,14,0.82); backdrop-filter: blur(6px);">
+              <span id="pat-sub" class="text-[12px] font-bold" style="color:#F8FAFC;">
+                Satu angka besar di belakang pemain, <span style="color:#10B981;">tanpa satu pun kotak</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Analysis & When to Use -->
+      <div class="lg:col-span-7 space-y-4">
+        <div id="info-card" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <div class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]" id="info-ref">
+            Referensi: Foto 1 (Agüero 201)
+          </div>
+          <h2 class="text-lg font-bold" id="info-title">1. Radial Emblem (Depth Layering)</h2>
+          <p class="text-sm text-[var(--muted-foreground)] leading-relaxed" id="info-desc"></p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <div class="font-semibold mb-1">Komposisi Inti</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed" id="info-comp"></p>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <div class="font-semibold mb-1">Cocok untuk Materi</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed" id="info-use"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Master Anti-Card Rule -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-2.5 text-xs">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+            Aturan Emas "Anti-Card" (Akan Masuk ke Skill)
+          </div>
+          <ul class="space-y-1.5 text-[var(--muted-foreground)] leading-relaxed list-disc pl-4">
+            <li><strong>Maksimal 1 elemen ber-border</strong> dalam satu frame (mis. hanya subtitle pill atau 1 panel perbandingan). Selebihnya data <em>mengambang bebas</em>.</li>
+            <li><strong>Wajib ada Z-depth overlap</strong>: biarkan angka raksasa atau garis radar sedikit tertutup/berinteraksi dengan cutout pemain atau objek stadion.</li>
+            <li><strong>Ganti kotak dengan geometri</strong>: pakai <em>open arc ring</em>, garis siku 90° + titik target, pita horizontal tunggal, atau poligon radar.</li>
+            <li><strong>Foto jadi satu kesatuan ruang</strong>: gunakan <em>selective color</em> atau duotone navy-hijau agar foto dari Google/Drive terasa seperti poster dokumenter.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = {
+      1: {
+        mode: 'LAYOUT_01 // RADIAL',
+        ref: 'Referensi: Foto 1 (Agüero 201)',
+        title: '1. Radial Emblem — Angka Raksasa di Belakang Subjek',
+        desc: 'Subjek cutout menjadi pusat gravitasi. Angka pencapaian terbesar diletakkan di belakang tubuh pemain (menciptakan ilusi 3D), lalu statistik pendukung mengorbit secara radial di ruang kosong tanpa dibungkus kotak.',
+        comp: 'Watermark logo/lingkaran tipis → Angka raksasa → Cutout pemain → Orbit angka mengambang + baris breakdown tipis di bawah.',
+        use: 'Pencapaian legenda, rekor gol sepanjang masa, profil ikon sepak bola Surabaya / Indonesia / Dunia.',
+        sub: 'Satu angka besar di belakang pemain, <span style="color:#10B981;">tanpa satu pun kotak</span>'
+      },
+      2: {
+        mode: 'LAYOUT_02 // RING & RIBBON',
+        ref: 'Referensi: Foto 2 (Harry Maguire)',
+        title: '2. Open Ring Gauges & Anchor Ribbon',
+        desc: 'Alih-alih kartu statistik kotak, angka dibungkus busur lingkaran terbuka (seperti speedometer/HUD AI) dan dijangkar oleh satu pita horizontal tegas di bawah torso yang menyatu dengan warna aksen.',
+        comp: 'Foto selective color (wajah BW, jersey berwarna) + 3–4 ring terbuka + 1 pita horizontal sebagai anchor narasi bawah.',
+        use: 'Rapor performa semusim, perbandingan peran kapten/bek/kiper, atau fakta singkat dengan 4 metrik utama.',
+        sub: 'Ganti kotak kaku dengan <span style="color:#10B981;">busur gauge</span> & pita anchor'
+      },
+      3: {
+        mode: 'LAYOUT_03 // FORENSIC',
+        ref: 'Referensi: Foto 3 (Dembélé Injuries)',
+        title: '3. Forensic Callout — Konektor 90° & Titik Target',
+        desc: 'Paling kental aura investigasi & JARVIS! Garis siku presisi 90° menunjuk langsung ke bagian tubuh pemain, sudut stadion, atau posisi formasi dengan titik target melingkar. Angka perbandingan di atas memakai gaya outline (berongga).',
+        comp: 'Hollow outline numbers di atas + Subjek full-body di tengah + 3 titik target dengan garis siku 90° ke data kunci.',
+        use: 'Bedah cedera, investigasi kontroversi wasit, anatomi stadion (mis. GBT), atau analisis posisi badan pemain.',
+        sub: 'Garis siku presisi bikin foto terasa seperti <span style="color:#EF4444;">berkas investigasi</span>'
+      },
+      4: {
+        mode: 'LAYOUT_04 // TYPE STACK',
+        ref: 'Referensi: Foto 4 (RB Leipzig 50/30/14)',
+        title: '4. Asymmetric Giant Type Stack + Physical Overlap',
+        desc: 'Split layar 40/60 tanpa garis pemisah! Kolom kiri diisi 3 angka raksasa bertumpuk vertikal yang sangat mudah dibaca dalam 1 detik. Subjek di kanan sedikit menimpa/menunjuk langsung ke arah angka.',
+        comp: '3 angka italic super besar di kiri + label mikro di bawahnya + cutout pemain besar di kanan yang overlap ke angka.',
+        use: 'Hook pembuka 3 detik pertama, ringkasan statistik gila (Gol / Assist / Laga), atau perbandingan angka cepat.',
+        sub: 'Kontras skala angka raksasa bikin <span style="color:#10B981;">hook langsung nancep</span>'
+      },
+      5: {
+        mode: 'LAYOUT_05 // RADAR WEB',
+        ref: 'Referensi: Foto 5 (Ajax Match Stats)',
+        title: '5. Full-Bleed Action Photo + Radar Polygon Overlay',
+        desc: 'Foto aksi stadion penuh yang digelapkan di latar belakang, lalu grafik poligon radar (spider chart) semi-transparan ditumpuk langsung di atas subjek. Setiap sudut terhubung ke angka besar yang mengambang bebas.',
+        comp: 'Foto aksi penuh (vignette gelap) + Judul editorial kiri atas + Poligon radar 5–6 sisi transparan + angka mengambang di tiap sudut.',
+        use: 'Statistik pertandingan tunggal, profil gaya main pemain (pace/dribble/passing), atau perbandingan taktik 2 tim.',
+        sub: 'Radar transparan di atas foto aksi, <span style="color:#10B981;">elegan & informatif</span>'
+      }
+    };
+
+    const tabs = document.querySelectorAll('.tab-btn');
+    function selectPattern(id) {
+      tabs.forEach(t => t.classList.toggle('active', t.dataset.p === String(id)));
+      document.querySelectorAll('.pat-layer').forEach(el => {
+        el.classList.toggle('hidden', el.id !== `p-${id}`);
+      });
+      const d = data[id];
+      document.getElementById('hud-mode').textContent = d.mode;
+      document.getElementById('info-ref').textContent = d.ref;
+      document.getElementById('info-title').textContent = d.title;
+      document.getElementById('info-desc').textContent = d.desc;
+      document.getElementById('info-comp').textContent = d.comp;
+      document.getElementById('info-use').textContent = d.use;
+      document.getElementById('pat-sub').innerHTML = d.sub;
+    }
+
+    tabs.forEach(t => t.addEventListener('click', () => selectPattern(t.dataset.p)));
+    selectPattern(1);
+  </script>
+</body>
+</html>

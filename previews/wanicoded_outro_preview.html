@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WaniCoded — Trademark Outro Bumper Preview (4.0s)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .pixel-font {
+      font-family: "Courier New", "Lucida Console", monospace;
+      letter-spacing: 0.14em;
+      font-weight: 800;
+    }
+    .crt-scanlines {
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(57, 255, 20, 0.03) 0px,
+        rgba(57, 255, 20, 0.03) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+    .pixel-box {
+      border: 2px solid #39FF14;
+      box-shadow:
+        0 0 0 2px #000000,
+        0 0 0 4px rgba(57, 255, 20, 0.35),
+        0 0 28px rgba(57, 255, 20, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+  <div class="max-w-4xl mx-auto p-4 sm:p-6 space-y-5">
+
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div>
+        <div class="text-xs font-mono uppercase tracking-widest text-[var(--muted-foreground)] mb-1">
+          WaniCoded Trademark Outro • 4.00 Detik (120 Frames @ 30fps)
+        </div>
+        <h1 class="text-xl font-bold tracking-tight">Terminal Shutdown Bumper</h1>
+        <p class="text-sm text-[var(--muted-foreground)] mt-0.5">
+          8-bit cursor → klik watermark → kolom password retro <strong>Acid Volt</strong> → ketik <code>WANICODED</code> → Enter → efek TV tabung mati.
+        </p>
+      </div>
+      <button id="replay-btn"
+              class="px-4 py-2 rounded-md text-xs font-bold uppercase tracking-wider cursor-pointer transition border"
+              style="background:#39FF14; color:#000000; border-color:#39FF14;">
+        ▶ Putar Ulang (4.0s)
+      </button>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+
+      <!-- 9:16 Live Preview Stage -->
+      <div class="md:col-span-5 flex flex-col items-center">
+        <div id="tv-frame"
+             class="relative w-full max-w-[290px] rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl select-none"
+             style="height: 515px; background: #000000;">
+
+          <!-- Inner CRT container that scales down on power-off -->
+          <div id="crt-screen" class="relative w-full h-full crt-scanlines flex items-center justify-center overflow-hidden"
+               style="background: radial-gradient(circle at 50% 45%, #071207 0%, #020402 65%, #000000 100%); transform-origin: center center;">
+
+            <!-- Simulated end of content layer (fades/zooms out) -->
+            <div id="content-end" class="absolute inset-0 flex flex-col items-center justify-between p-4 transition-all">
+              <!-- Top HUD watermark -->
+              <div class="w-full flex items-center justify-between">
+                <div id="hud-logo"
+                     class="flex items-center gap-1.5 px-2 py-1 rounded text-[10px] font-mono font-bold tracking-wider transition-all"
+                     style="color:#FFFFFF; background: rgba(0,0,0,0.6);">
+                  <span class="w-1.5 h-1.5 rounded-full" style="background:#39FF14; box-shadow:0 0 6px #39FF14;"></span>
+                  WANICODED
+                </div>
+                <span class="text-[9px] font-mono" style="color:#64748B;">● OUTRO</span>
+              </div>
+
+              <!-- Faded content placeholder -->
+              <div class="text-center opacity-30 space-y-1 my-auto">
+                <div class="text-4xl font-black italic tracking-tight" style="color:#FFFFFF;">FINAL</div>
+                <div class="text-[10px] font-mono tracking-[0.3em]" style="color:#39FF14;">DATA // END</div>
+              </div>
+
+              <div class="h-6"></div>
+            </div>
+
+            <!-- 8-bit Pixel Mouse Cursor -->
+            <svg id="pixel-cursor" viewBox="0 0 18 22"
+                 class="absolute z-40 w-6 h-7 pointer-events-none"
+                 style="left: 195px; top: 290px; opacity: 0; filter: drop-shadow(0 0 6px rgba(57,255,20,0.6));">
+              <path d="M1 1 L1 17 L5.5 13.5 L8.5 20 L11 19 L8 12.5 L14 12.5 Z"
+                    fill="#FFFFFF" stroke="#000000" stroke-width="1.4" shape-rendering="crispEdges"/>
+            </svg>
+
+            <!-- Click ripple ring -->
+            <div id="click-ring"
+                 class="absolute z-30 w-8 h-8 rounded-full border-2 pointer-events-none"
+                 style="left: 44px; top: 14px; border-color:#39FF14; opacity:0; transform:scale(0.3);"></div>
+
+            <!-- Retro 8-bit Terminal Password Box -->
+            <div id="terminal-box"
+                 class="relative z-30 w-[86%] p-3.5 bg-black pixel-box"
+                 style="opacity: 0; transform: scale(0.88);">
+              <div class="flex items-center justify-between text-[9px] pixel-font mb-2 pb-1.5 border-b"
+                   style="color:#39FF14; border-color: rgba(57,255,20,0.35);">
+                <span>> SYSTEM_ID</span>
+                <span>[LOCKED]</span>
+              </div>
+              <div class="text-[9px] pixel-font mb-1.5" style="color:#A3B1C6;">
+                ENTER_PASS:
+              </div>
+              <div class="flex items-center px-2.5 py-2 border"
+                   style="border-color:#39FF14; background:#030A03;">
+                <span class="pixel-font text-sm" style="color:#39FF14;">&gt;&nbsp;</span>
+                <span id="typed-text" class="pixel-font text-sm" style="color:#39FF14; text-shadow:0 0 10px rgba(57,255,20,0.85);"></span>
+                <span id="caret" class="inline-block w-2 h-4 ml-0.5" style="background:#39FF14;"></span>
+              </div>
+              <div id="status-line" class="text-[8px] pixel-font mt-2 text-right" style="color:#64748B;">
+                [PRESS ENTER]
+              </div>
+            </div>
+
+            <!-- CRT Bright Flash Overlay -->
+            <div id="flash-overlay" class="absolute inset-0 pointer-events-none z-50" style="background:#39FF14; opacity:0;"></div>
+          </div>
+
+          <!-- CRT Horizontal Beam Line / Center Dot -->
+          <div id="crt-beam"
+               class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-50 rounded-full"
+               style="width: 100%; height: 3px; background: #FFFFFF; box-shadow: 0 0 14px #39FF14, 0 0 28px #39FF14; opacity: 0;"></div>
+        </div>
+
+        <!-- Timer Readout -->
+        <div class="w-full max-w-[290px] mt-3 space-y-1">
+          <div class="flex justify-between text-xs font-mono">
+            <span id="phase-label" class="text-[var(--muted-foreground)]">Siap diputar</span>
+            <span id="timer-label" class="tabular-nums font-bold">0.00s / 4.00s</span>
+          </div>
+          <div class="h-1.5 w-full rounded-full overflow-hidden bg-[var(--content)] border border-[var(--border)]">
+            <div id="timer-bar" class="h-full" style="width:0%; background:#39FF14;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Frame-Accurate Timeline Breakdown -->
+      <div class="md:col-span-7 space-y-4">
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+            Timeline Presisi 4.00 Detik (Tanpa Ada Adegan yang Dibuang)
+          </h2>
+          <div class="divide-y divide-[var(--border)] text-xs">
+            <div class="py-2.5 flex gap-3">
+              <span class="font-mono font-bold w-24 shrink-0" style="color:#39FF14;">0.00–0.65s</span>
+              <div>
+                <div class="font-semibold">Zoom Out + 8-Bit Cursor Klik Watermark</div>
+                <p class="text-[var(--muted-foreground)]">Layar materi sedikit meredup &amp; zoom out, cursor pixel muncul lalu mengklik logo <code>WANICODED</code>. <em>SFX: subtle swoosh + mouse click.</em></p>
+              </div>
+            </div>
+            <div class="py-2.5 flex gap-3">
+              <span class="font-mono font-bold w-24 shrink-0" style="color:#39FF14;">0.65–1.00s</span>
+              <div>
+                <div class="font-semibold">Pop-Up Kolom Password Retro 8-Bit</div>
+                <p class="text-[var(--muted-foreground)]">Kotak terminal hitam + border <strong>Acid Volt (#39FF14)</strong> muncul tajam di tengah layar. <em>SFX: retro terminal blip.</em></p>
+              </div>
+            </div>
+            <div class="py-2.5 flex gap-3">
+              <span class="font-mono font-bold w-24 shrink-0" style="color:#39FF14;">1.00–2.25s</span>
+              <div>
+                <div class="font-semibold">Typing <code>WANICODED</code></div>
+                <p class="text-[var(--muted-foreground)]">9 karakter diketik cepat (~0.13s/huruf) pakai font pixel retro. <em>SFX: keyboard mekanikal per ketukan.</em></p>
+              </div>
+            </div>
+            <div class="py-2.5 flex gap-3">
+              <span class="font-mono font-bold w-24 shrink-0" style="color:#F5C542;">2.25–2.55s</span>
+              <div>
+                <div class="font-semibold">Tekan Tombol ENTER + Flash</div>
+                <p class="text-[var(--muted-foreground)]">Dipilih <strong>suara Enter mekanikal tegas</strong> (lebih ikonik daripada klik mouse) + flash hijau neon 2–3 frame. <em>SFX: heavy ENTER thock + confirm chirp.</em></p>
+              </div>
+            </div>
+            <div class="py-2.5 flex gap-3">
+              <span class="font-mono font-bold w-24 shrink-0" style="color:#FF2E55;">2.55–3.55s</span>
+              <div>
+                <div class="font-semibold">CRT / TV Tabung Mati</div>
+                <p class="text-[var(--muted-foreground)]">Layar menyusut vertikal menjadi garis terang horizontal, lalu mengerucut ke 1 titik tengah lalu padam. <em>SFX: CRT shutdown zap + pop.</em></p>
+              </div>
+            </div>
+            <div class="py-2.5 flex gap-3">
+              <span class="font-mono font-bold w-24 shrink-0 text-[var(--muted-foreground)]">3.55–4.00s</span>
+              <div>
+                <div class="font-semibold">Obsidian Black Hold</div>
+                <p class="text-[var(--muted-foreground)]">Jeda hitam bersih 0.45s agar gema audio selesai alami sebelum video loop ulang.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 text-xs text-[var(--muted-foreground)] leading-relaxed">
+          <strong class="text-[var(--foreground)]">Catatan Font 8-Bit di Remotion:</strong>
+          Kita gunakan Google Font <strong><code>Press Start 2P</code></strong> atau <strong><code>Silkscreen</code></strong> (crisp pixel 8-bit sejati) dengan warna <strong>Acid Volt <code>#39FF14</code></strong> di atas <strong>Obsidian <code>#000000</code></strong>. Bagian <strong>intro</strong> sengaja tidak dibuat template baku karena selalu mengikuti <em>hook</em> masing-masing episode.
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WORD = 'WANICODED';
+    const TOTAL = 4000;
+    let rafId = null;
+    let startTime = 0;
+
+    const crt = document.getElementById('crt-screen');
+    const contentEnd = document.getElementById('content-end');
+    const hudLogo = document.getElementById('hud-logo');
+    const cursor = document.getElementById('pixel-cursor');
+    const clickRing = document.getElementById('click-ring');
+    const term = document.getElementById('terminal-box');
+    const typed = document.getElementById('typed-text');
+    const statusLine = document.getElementById('status-line');
+    const flash = document.getElementById('flash-overlay');
+    const beam = document.getElementById('crt-beam');
+    const caret = document.getElementById('caret');
+    const phaseLabel = document.getElementById('phase-label');
+    const timerLabel = document.getElementById('timer-label');
+    const timerBar = document.getElementById('timer-bar');
+
+    function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+    function clamp(v, min, max) { return Math.min(max, Math.max(min, v)); }
+
+    function resetVisuals() {
+      crt.style.transform = 'scale(1, 1)';
+      crt.style.opacity = '1';
+      contentEnd.style.opacity = '1';
+      contentEnd.style.transform = 'scale(1)';
+      hudLogo.style.background = 'rgba(0,0,0,0.6)';
+      hudLogo.style.boxShadow = 'none';
+      cursor.style.opacity = '0';
+      clickRing.style.opacity = '0';
+      term.style.opacity = '0';
+      term.style.transform = 'scale(0.88)';
+      typed.textContent = '';
+      statusLine.textContent = '[PRESS ENTER]';
+      statusLine.style.color = '#64748B';
+      flash.style.opacity = '0';
+      beam.style.opacity = '0';
+      beam.style.width = '100%';
+      beam.style.height = '3px';
+      caret.style.opacity = '1';
+    }
+
+    function step(now) {
+      const t = now - startTime;
+      const ms = Math.min(t, TOTAL);
+      timerLabel.textContent = `${(ms / 1000).toFixed(2)}s / 4.00s`;
+      timerBar.style.width = `${(ms / TOTAL) * 100}%`;
+
+      // Blink caret
+      caret.style.opacity = Math.floor(ms / 220) % 2 === 0 ? '1' : '0.15';
+
+      if (ms < 650) {
+        phaseLabel.textContent = '1. Zoom out & 8-bit cursor klik';
+        const p = easeOutCubic(clamp(ms / 520, 0, 1));
+        contentEnd.style.transform = `scale(${1 - p * 0.06})`;
+        contentEnd.style.opacity = `${1 - p * 0.45}`;
+        cursor.style.opacity = '1';
+        cursor.style.left = `${195 - p * 141}px`;
+        cursor.style.top = `${290 - p * 266}px`;
+        if (ms > 540) {
+          const cp = clamp((ms - 540) / 110, 0, 1);
+          hudLogo.style.background = 'rgba(57,255,20,0.22)';
+          hudLogo.style.boxShadow = '0 0 14px rgba(57,255,20,0.7)';
+          clickRing.style.opacity = `${1 - cp}`;
+          clickRing.style.transform = `scale(${0.3 + cp * 1.4})`;
+        }
+      } else if (ms < 1000) {
+        phaseLabel.textContent = '2. Kolom password retro muncul';
+        contentEnd.style.opacity = '0.2';
+        cursor.style.opacity = `${1 - clamp((ms - 650) / 180, 0, 1)}`;
+        const p = easeOutCubic(clamp((ms - 650) / 220, 0, 1));
+        term.style.opacity = `${p}`;
+        term.style.transform = `scale(${0.86 + p * 0.14})`;
+      } else if (ms < 2250) {
+        phaseLabel.textContent = '3. Typing WANICODED (SFX keyboard)';
+        term.style.opacity = '1';
+        term.style.transform = 'scale(1)';
+        contentEnd.style.opacity = '0.15';
+        cursor.style.opacity = '0';
+        const charCount = Math.min(WORD.length, Math.floor(((ms - 1000) / 1180) * WORD.length) + 1);
+        typed.textContent = WORD.slice(0, charCount);
+      } else if (ms < 2550) {
+        phaseLabel.textContent = '4. Tekan ENTER + flash hijau neon';
+        typed.textContent = WORD;
+        statusLine.textContent = '> CONFIRMED';
+        statusLine.style.color = '#39FF14';
+        const fp = clamp((ms - 2250) / 150, 0, 1);
+        flash.style.opacity = ms < 2400 ? `${0.38 * (1 - fp)}` : '0';
+      } else if (ms < 3550) {
+        phaseLabel.textContent = '5. CRT TV tabung power-off';
+        flash.style.opacity = '0';
+        const p = clamp((ms - 2550) / 1000, 0, 1);
+        if (p < 0.42) {
+          const sy = 1 - easeOutCubic(p / 0.42) * 0.985;
+          crt.style.transform = `scale(1, ${sy})`;
+          beam.style.opacity = `${p / 0.42}`;
+          beam.style.width = '100%';
+          beam.style.height = '3px';
+        } else if (p < 0.82) {
+          crt.style.transform = 'scale(0, 0)';
+          crt.style.opacity = '0';
+          const sx = 1 - easeOutCubic((p - 0.42) / 0.40);
+          beam.style.opacity = '1';
+          beam.style.width = `${Math.max(2, sx * 100)}%`;
+          beam.style.height = '3px';
+        } else {
+          crt.style.opacity = '0';
+          const dp = (p - 0.82) / 0.18;
+          beam.style.width = '6px';
+          beam.style.height = '6px';
+          beam.style.opacity = `${1 - dp}`;
+        }
+      } else {
+        phaseLabel.textContent = '6. Obsidian hold (siap loop)';
+        crt.style.opacity = '0';
+        beam.style.opacity = '0';
+      }
+
+      if (t < TOTAL) {
+        rafId = requestAnimationFrame(step);
+      }
+    }
+
+    function play() {
+      if (rafId) cancelAnimationFrame(rafId);
+      resetVisuals();
+      startTime = performance.now();
+      rafId = requestAnimationFrame(step);
+    }
+
+    document.getElementById('replay-btn').addEventListener('click', play);
+    play();
+  </script>
+</body>
+</html>
