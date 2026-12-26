@@ -1,4 +1,4 @@
-# WaniCoded (`@wanicoded`) — Master Production Guideline (v1.0)
+# WaniCoded (`@wanicoded`) — Master Production Guideline (v2.0)
 
 > **Status:** **LOCKED & SAVED AS SKILL (`wani-stats`)**
 > **Brand / Akun:** **WaniCoded** (`@wanicoded`) — *Football, Decoded.*
@@ -6,51 +6,63 @@
 
 ---
 
-## 1. Identitas Visual & Color System — "Cyber Acid"
-- **Nuansa:** *Dark-mode tactical broadcast* × *investigasi AI (JARVIS)* × *poster editorial sepak bola modern*. Tajam, kontras tinggi, mencolok di layar HP, tidak kaku, dan tidak *card-centric*.
+## 1. Identitas Visual, Pencahayaan & Color System — "Cyber Acid"
+- **Nuansa:** *Dark-mode tactical broadcast* × *investigasi AI (JARVIS)* × *poster editorial sepak bola modern*. Tajam, kontras tinggi, berdimensi, dan tidak *card-centric*.
 - **Rasio Utama:** **9:16 Vertikal** (`1080 × 1920 px`, `30 fps` / `60 fps`).
-- **Base Canvas (60%):** Obsidian Black (`#000000`) → Deep Carbon (`#0A0D10`).
-- **Tactical Surface / Depth (30%):** Carbon-Emerald sangat gelap (`#040D07` → `#0A1406`) atau foto asli dengan *vignette* gelap & kontras terkontrol.
+- **Base Canvas (60%):** Obsidian Black (`#000000`) → Deep Carbon (`#0A0D10`), diperkaya foto latar **full-bleed** yang digelapkan terkontrol alih-alih ruang hitam kosong.
+- **Tactical Surface / Depth (30%):** Carbon-Emerald sangat gelap (`#040D07` → `#0A1406`) atau foto asli *full-bleed* dengan *contrast scrim* hitam agar subjek cutout & data depan menonjol.
 - **Aksen Dinamis (10% — sesuai emosi narasi):**
   - **Acid Volt (`#39FF14`):** *Signature utama* — fakta, taktik, statistik positif, identitas Surabaya, highlight aktif.
   - **Metallic Gold (`#D4AF37`):** Sejarah, trofi, era klasik, rekor legenda.
   - **Crimson Red (`#FF2E55`):** Bahaya, kartu merah, cedera, celah taktik, kontroversi, tensi derby.
   - **Amber Yellow (`#FFC400`):** Peringatan, kartu kuning, penanda transisi.
 - **Ink & Neutrals:** Pure Crisp White (`#FFFFFF`) untuk teks utama & subtitle; Cool Ash (`#A3B1C6`) untuk label mikro/telemetry.
-- **Aturan 1 Hero Glow:** Maksimal 1 elemen utama per frame yang diberi *glow* halus (angka raksasa atau garis taktik aktif) agar tetap elegan dan tidak menyilaukan.
+- **Pencahayaan, Shadow & Highlight Estetik:**
+  - **Volumetric Rim Light / Backlight Halo:** Tambahkan *glow* radial lembut di belakang cutout subjek & angka hero untuk memisahkan foreground dari background.
+  - **Deep Layered Shadows:** Beri `drop-shadow` berlapis pada cutout transparan, logo klub, dan headline mengambang.
+  - **Specular Light Sweeps & Edge Highlights:** Sapuan kilau cahaya halus pada badge emas, pita anchor, headline, serta ujung depan progress bar yang sedang terisi.
+  - **Aturan 1 Hero Glow:** Maksimal 1 elemen utama per frame yang diberi *glow* neon intens agar tetap elegan.
 
 ---
 
-## 2. Tipografi "Sport Banget"
+## 2. Tipografi "Sport Banget" & Skala Baca HP
 1. **Display / Callout / Angka Raksasa:** **Barlow Condensed (Black Italic)** atau **Oswald / Teko (Bold)**.
-2. **Subtitle VO & Narasi Pendek:** **Plus Jakarta Sans** atau **Space Grotesk (Bold)**.
+2. **Subtitle VO & Narasi Pendek:** **Plus Jakarta Sans** atau **Space Grotesk (Bold / ExtraBold)**.
 3. **Telemetry / HUD / Angka Tabel:** **JetBrains Mono** *(wajib `tabular-nums` untuk skor, menit, tahun, klasemen)*.
+4. **Skala Ukuran Wajib (Mobile 9:16 Readability):**
+   - **Angka Hero / Headline Raksasa:** `88–310 px`.
+   - **Nilai Data / Skor / Match Chip / Baris Tabel:** `42–72 px`.
+   - **Label Telemetri / Tanggal / Keterangan Data:** Minimal `22–28 px` (tebal, berkontras tinggi).
+   - **Watermark Akun Saja:** Tetap ringkas & kecil (`14–18 px`) agar tidak mengganggu visual utama.
 
 ---
 
-## 3. Aturan Emas "Anti-Card" & Persistent HUD
-- **Anti-Card Rule:** Maksimal **1 elemen ber-border** per frame (biasanya hanya *subtitle pill* atau 1 penanda fokus). Data & angka mengambang bebas di atas ruang gelap atau foto.
-- **Z-Depth Layering:** Background → Watermark/Angka Raksasa → Cutout Subjek/Foto → Data/Radar/Garis → Subtitle.
+## 3. Aturan "Anti-Card", Full-Bleed, Cutout Subjek & Subtitle Selektif
+- **Anti-Card Rule:** Maksimal **1 elemen ber-border** per frame (biasanya hanya *subtitle pill* atau 1 penanda fokus). Data & angka mengambang bebas di atas ruang gelap atau foto full-bleed.
+- **Jangan Split Atas-Bawah Terus-Menerus:** Jangan membagi layar 9:16 menjadi kotak foto atas dan separuh hitam bawah secara monoton. Gunakan foto **full-bleed (`1080×1920`)** baik sebagai highlight utama maupun background gelap berkontras (`brightness(0.30–0.65)` + *gradient scrim*) di belakang cutout & data.
+- **Aturan Hook 0–4 Detik (Focal-Point Rule):** Jangan melakukan *cropping* terlalu jauh atau menenggelamkan awal video dengan fade hitam pekat. Fokuskan frame **full-bleed** terang dan tajam tepat ke *focal point* narasi (pemain, pelatih, logo klub, atau aksi kunci) dipadukan cutout depan & angka hero besar.
+- **Cutout Subjek Transparan (Tanpa Kotak Latar Bawaan):** Hindari menjebak foto tokoh/pemain di dalam kotak/frame portrait beserta latar bawaannya. Gunakan **`rembg`** untuk membuat PNG cutout transparan (orang, wajah, pemain, trofi, motor/objek) dan padukan dengan Z-depth layout animasi serta *alpha mask fade* halus (`mask-image: linear-gradient(...)`) di bagian bawah torso.
+- **Z-Depth Layering:** Background Full-Bleed Scrimmed → Rim Light / Halo → Watermark/Angka Raksasa → Cutout Subjek Transparan (+ shadow) → Data/Progress Bar/Radar/Ikon → Subtitle Selektif.
 - **Persistent Top HUD:**
-  - Kiri: Kode/logo mini akun *(placeholder sementara sampai nama akun disepakati)*.
+  - Kiri: Mark ringkas `WANICODED @wanicoded` (`14–18 px`, titik Acid Volt `#39FF14`).
   - Kanan: Badge chapter aktif (`• DATA MUSIM`, `• TAKTIK`, `• HEAD TO HEAD`, `• KLASEMEN`, `• INVESTIGASI`).
   - Bawah header: *Segmented chapter progress bar*.
-- **Subtitle Safe Zone (~76–82% tinggi layar):** *Floating pill* gelap semi-transparan (`rgba(0,0,0,0.82)`), 2–4 kata per *beat*, hanya **1–2 kata kunci** disorot warna aksen.
+- **Aturan Subtitle Selektif (~78–82% tinggi layar):** *Floating pill* gelap semi-transparan (`rgba(0,0,0,0.85)`), 2–4 kata per *beat*, hanya **1–2 kata kunci** disorot warna aksen. **Tidak semua kalimat script wajib dijadikan subtitle** apabila tipografi kinetik atau angka highlight utama di layar sudah merepresentasikan beat tersebut secara langsung.
 - **Variasi Scene:** Jangan memakai layout yang sama 2× berturut-turut dalam 1 video.
 
 ---
 
 ## 4. Katalog 10 Opsi Layout (Pilih Sesuai Narasi VO)
-1. **3D Tactical Pitch** *(Ref: `@total.fball`)* — Ruang atas gelap untuk frasa besar + panggung lapangan perspektif miring 3D, bidak pemain, zona putus-putus, panah umpan melengkung.
-2. **Radial Emblem** — Watermark emblem → angka raksasa di belakang cutout subjek → statistik mengorbit radial tanpa kotak + breakdown tipis di bawah.
-3. **Open Ring Gauge & Anchor Ribbon** — Foto *selective color* (wajah BW, jersey berwarna) + busur ring terbuka + 1 pita horizontal tegas di bawah torso.
-4. **Forensic Callout Connectors** — Angka *outline* di atas, subjek/stadion/objek di tengah, garis siku 90° + titik target melingkar.
-5. **Asymmetric Giant Type Stack** — Split 40/60 tanpa garis pemisah; 3 angka raksasa bertumpuk di kiri, cutout kanan menimpa/menunjuk ke angka.
-6. **Full-Bleed Action Photo + Radar Web** — Foto aksi penuh gelap + poligon radar semi-transparan + angka mengambang di tiap sudut.
-7. **Mirror Dual-Face H2H + Chevron Bars** — Dua wajah *half-crop* kiri/kanan + bar chevron dua arah di tengah + metadata bawah.
-8. **Action Top + Tug-of-War Split Bars** — Foto aksi atas memudar ke gelap + bar rasio 2 warna proporsional + skor ber-reticle `┌ ┐ └ ┘`.
-9. **Authority Portrait + Compact Form Grid** — Potret figur utama memudar ke gelap + logo di garis transisi + grid mini chip hasil 5–10 laga terakhir.
-10. **Giant Title Behind Hero + Borderless Table** — Judul *super-tall* di belakang subjek + tabel mengambang tanpa garis + **hanya 1 baris fokus** disorot solid.
+1. **3D Tactical Pitch** — Full-bleed stadion/cutout pemain + panggung lapangan perspektif 3D (`rotateX`), bidak/logo klub, zona putus-putus, panah umpan animasi.
+2. **Radial Emblem** — Latar gelap full-bleed + watermark emblem berputar → angka raksasa di belakang cutout subjek transparan → statistik besar mengorbit + breakdown bawah.
+3. **Open Ring Gauge & Anchor Ribbon** — Latar aksi gelap full-bleed + cutout subjek transparan + 3–4 busur ring terbuka besar + 1 pita horizontal tegas (*light sweep*).
+4. **Forensic Callout Connectors** — Angka *outline* di atas, cutout subjek/stadion/objek di tengah, garis siku 90° + titik target melingkar.
+5. **Asymmetric Giant Type Stack** — Latar aksi full-bleed terang dengan scrim kontras; 3 angka raksasa bertumpuk di kiri, cutout pemain/pelatih transparan di kanan menimpa angka *(standar Hook 0–4s)*.
+6. **Full-Bleed Action Photo + Radar Web** — Foto aksi/key art penuh gelap + judul editorial kiri atas + cutout subjek/trofi + poligon radar semi-transparan dengan angka sudut besar.
+7. **Mirror Dual-Face H2H + Chevron Bars** — Latar momen full-bleed gelap + dua cutout tokoh transparan kiri/kanan (tanpa latar kotak) + progress/chevron bar dua arah + label besar.
+8. **Full-Bleed Action + Tug-of-War Split Bars** — Foto aksi full-bleed memudar halus hanya di zona data bawah + skor ber-reticle `┌ ┐ └ ┘` + progress bar 2 warna animasi dengan *leading-edge glow*.
+9. **Authority Cutout + Compact Form Grid** — Latar stadion gelap full-bleed + cutout figur utama dengan *alpha fade* halus + logo + grid strip hasil 5–10 laga terakhir tanpa border kotak penuh.
+10. **Giant Title Behind Hero + Borderless Table** — Judul *super-tall* di belakang cutout subjek + tabel mengambang tanpa garis + **hanya 1 baris fokus** disorot solid.
 
 ---
 
@@ -68,56 +80,55 @@
 
 ---
 
-## 5. Aturan Animasi Kreatif, Kamera & Pacing Narasi
-- **Parallax Layering:** Background (`0.3×`), angka/watermark raksasa (`0.6×`), cutout subjek (`1.0×`), garis data/telemetry/ikon depan (`1.25×`).
-- **Smooth Zoom In / Zoom Out:** *Ken Burns* halus (`1.0 → 1.08`) atau *focus punch-in* ke detail foto, angka kunci, ikon, atau area taktik yang sedang disebut VO.
-- **2.5D / 3D Camera Moves:** Gunakan `perspective`, `rotateX`, `rotateY`, dan `translateZ` pada layer 2D (foto, tabel, lapangan) untuk efek bedah data yang dinamis tanpa wajib aset 3D berat.
-- **Mikro-Animasi Kreatif (Anti-Slide Statis):** Tiap scene wajib hidup dengan *SVG draw-on* (`stroke-dashoffset`), *odometer counter roll-up*, kilau emas pada trofi, flip kartu, *pulse* titik target, *radar sweep*, dan *film grain* halus.
-- **Easing & Spring:** Gerak *snappy* dan responsif (`spring({ damping: 14, stiffness: 140 })`), hindari *linear* kaku pada kemunculan elemen.
-- **Pacing Dinamis Sesuai Narasi:**
-  - **Hook / Hype / Fakta Mengejutkan:** Cepat (1.5–2.5s per beat visual), zoom cepat, *pop/glitch* tajam.
-  - **Taktik / Penjelasan Data:** Sedang & stabil (3–5s), kemunculan berurutan agar angka & garis mudah dicerna.
-  - **Sejarah / Emosional / Klimaks:** Lebih lambat & dramatis, *push-in* halus, sapuan cahaya, dan ruang napas singkat sebelum *payoff*.
-- **Sync ke VO:** Tiap perubahan angka, kemunculan ikon, *highlight* kata, garis siku, dan pergantian layout mengikuti ritme `words.json`.
+## 5. Aturan Animasi Per-Layer, Efek Getar, Progress Bar & Pacing
+- **Animasi Independen Per-Layer (Bukan Sekadar Per-Scene):**
+  - *Layer Background (`0.3×`):* Ken Burns *zoom-in/out* halus (`1.0 → 1.12`) atau pan pelan.
+  - *Layer Watermark / Angka Raksasa (`0.6×`):* Slide masuk atau *scale slam* (`1.25 → 1.0`) + odometer roll-up.
+  - *Layer Cutout Subjek (`1.0×`):* Slide masuk dari sisi/bawah + *zoom-in/push-in* tersendiri dengan parallax terpisah dari background.
+  - *Layer Data / Ikon / Bar (`1.25×`):* Kemunculan *staggered* (jedanya `4–8 frame`), SVG *draw-on*, dan kilau *highlight sweep*.
+- **Efek Bergetar Saat Impact (`Impact Micro-Shake`):** Terapkan getaran teredam singkat (`±6–14 px` translasi + `±0.6°` rotasi selama `6–10 frame`) saat **data utama, angka kejut, skor krusial, kartu merah, atau twist narasi** masuk, disinkronkan dengan SFX `boom`/`impact`.
+- **Progress Bar Animasi + SFX (Wajib Saat Ada Bar):** Setiap bar (tug-of-war, meter perbandingan, stat bar, timeline) wajib terisi dinamis `0% → target%` lengkap dengan **ujung depan bercahaya (*leading-edge glow*)**, kilau sweep, roll-up angka, dan **SFX `tick`/`ratchet` saat mengisi + `ding`/`lock` saat terkunci**.
+- **2.5D / 3D Camera Moves:** Gunakan `perspective`, `rotateX`, `rotateY`, dan `translateZ` pada layer 2D untuk efek bedah data yang dinamis.
+- **Pacing Dinamis Sesuai Narasi:** Cepat (1.5–2.5s) untuk hook/fakta kejut; sedang stabil (3–5s) untuk taktik/data; lebih lambat & dramatis untuk sejarah/klimaks.
+- **Sync ke VO:** Tiap animasi layer, getaran, progress bar, dan subtitle selektif mengikuti ritme `words.json`.
 
 ---
 
-## 6. Desain Audio & Dynamic Mixing
-- **UI & Data SFX:** `swoosh` (transisi/parallax), `progress tick` (bar/counter/chapter), `ping` / `tring` (callout/radar node/target forensik), `boom` (sub-bass impact pada angka raksasa/hook/red card).
-- **Football Atmosphere SFX:** `supporter cheering` (gol/kemenangan/tribun), `boo` (kontroversi/kesalahan/tensi derby), `kick / ball thump` (tendangan/statistik tembakan), dan **peluit khas sepak bola (`whistle`)** sebagai penanda *kick-off*, transisi penting, atau *full-time*.
-- **Background Music (BGM):** Nuansa *sport*, tegang investigatif, atau epik sejarah sesuai tema konten.
-- **Dynamic Volume Automation (Ducking & Swells):**
-  - VO utama selalu paling jelas (`-14 LUFS` target sosial media, peak aman).
-  - BGM otomatis **di-duck** (`-18 s/d -24 dB` saat VO aktif) dan **naik halus** (`-12 dB`) di jeda kalimat, *intro hook*, atau *outro* agar video terasa hidup.
-  - SFX berlapis rapi (`-8 s/d -14 dB`) tanpa menutupi artikulasi VO.
-- **Outro SFX:** `mouse click`, `terminal blip`, `mechanical keyboard typing`, `heavy ENTER key`, `CRT TV power-off`.
+## 6. Desain Audio Berani, Expressive SFX & Dynamic Mixing
+- **Pemangkasan Dead Air VO:** Pangkas jeda diam berlebih (`>0.55s`) memakai *cosine crossfade* `15 ms` agar tempo padat, **tanpa memotong jeda penekanan atau intonasi pertanyaan**.
+- **SFX Lebih Berani & Ekspresif (`-6 s.d. -12 dB`):**
+  - *Transisi & Slide Layer:* `whoosh` / `swoosh` / `riser` di tiap pergantian scene maupun slide cutout/ribbon utama.
+  - *Progress Bar & Counter:* Rangkaian `progress tick` / `ratchet` berirama selama bar bergerak + `lock/ding` saat selesai.
+  - *Impact & Getaran:* Sub-bass `boom` / `cinematic impact` setiap kali data utama muncul dengan *impact shake*.
+  - *UI & Mikro-Motion:* `ping` / `pop` / `tring` untuk radar node, garis forensik, badge, dan ikon.
+  - *Atmosfer Sepak Bola:* `supporter cheering`, `boo`, `kick / ball thump`, dan **peluit sepak bola (`whistle`)**.
+  - *Outro SFX:* `mouse click`, `terminal blip`, `mechanical keyboard typing`, `heavy ENTER key`, `CRT TV power-off`.
+- **Background Music (BGM) & Ducking:** VO dominan (`-14 LUFS`); BGM di-duck (`-18 s.d. -24 dB` saat bicara) dan naik halus (`-12 dB`) saat jeda/hook/transisi.
 
 ---
 
 ## 6B. Kebijakan Intro & Trademark Outro Bumper ("Terminal Shutdown" ≤ 4.0s)
-- **Tanpa Intro Baku:** Pembukaan video selalu fleksibel mengikuti *hook* masing-masing episode.
+- **Tanpa Intro Baku:** Pembukaan selalu mengikuti hook episode (wajib memenuhi aturan full-bleed focal point 0–4 detik).
 - **Trademark Outro Resmi (`4.00s` tepat / `120 frames @ 30fps`):**
-  1. **`0.00–0.65s`:** Slight zoom-out & dim frame akhir → **8-bit pixel mouse cursor** bergerak cepat mengklik watermark `WANICODED` *(SFX: subtle `swoosh` + `click`)*.
-  2. **`0.65–1.00s`:** Kolom password retro **8-bit Matrix / Acid Volt (`#39FF14`)** terbuka di atas `#000000` dengan kursor berkedip *(SFX: terminal `blip`)*.
-  3. **`1.00–2.25s`:** Mengetik **`WANICODED`** (~0.13s/huruf) pakai font pixel **`Press Start 2P` / `Silkscreen`** *(SFX: keyboard mekanikal per huruf)*.
-  4. **`2.25–2.55s`:** **Tombol `ENTER` mekanikal tegas** *(dipilih lebih ikonik daripada klik mouse)* + flash `#39FF14` 2–3 frame & status `> CONFIRMED`.
-  5. **`2.55–3.55s`:** **Efek CRT / TV Tabung Mati** — layar menyusut vertikal menjadi garis terang horizontal, mengerucut jadi titik tengah, lalu padam *(SFX: CRT shutdown `zap` + `pop`)*.
-  6. **`3.55–4.00s`:** Tahan hitam murni `#000000` agar gema audio habis mulus saat loop.
+  1. **`0.00–0.65s`:** Slight zoom-out & dim frame akhir → **8-bit pixel mouse cursor** mengklik watermark `WANICODED` *(SFX: `swoosh` + `click`)*.
+  2. **`0.65–1.00s`:** Kolom password retro **8-bit Matrix / Acid Volt (`#39FF14`)** terbuka di `#000000` *(SFX: `blip`)*.
+  3. **`1.00–2.25s`:** Mengetik **`WANICODED`** (~0.13s/huruf) pakai **`Press Start 2P`** *(SFX: keyboard mekanikal)*.
+  4. **`2.25–2.55s`:** **`ENTER` mekanikal** + flash `#39FF14` 2–3 frame & `> CONFIRMED`.
+  5. **`2.55–3.55s`:** **Efek CRT / TV Tabung Mati** *(SFX: CRT `zap` + `pop`)*.
+  6. **`3.55–4.00s`:** Tahan hitam murni `#000000`.
 
 ---
 
 ## 7. Strategi Aset & Fallback
-- **Sumber Foto:** Link website/sosmed resmi klub dari user, Google/web search dengan *keyword* sesuai narasi, screenshot referensi bila perlu, atau file dari Google Drive.
-- **Smart Fallback (Wajib):** Jika foto tokoh/momen tidak tersedia, **jangan memaksa foto buram/asal**. Ganti dengan:
-  1. **Logo/emblem** klub atau kompetisi di atas visual taktik/grid.
-  2. **Kinetic Typography / Blocking Narasi & Data** sebagai elemen hero utama.
+- **Sumber Foto:** Link website/sosmed resmi klub dari user, web search sesuai narasi, screenshot referensi, atau Google Drive. Selalu inspeksi visual foto & hasil cutout sebelum render penuh.
+- **Smart Fallback:** Jika foto layak tidak tersedia, gunakan **Motion Icon semantik**, **Logo/emblem**, atau **Kinetic Typography** (jangan memaksa foto buram).
 
 ---
 
-## 8. Pipeline Teknis (Otonom — Lean & Zero-Overlap)
-- **Whisper (Auto-Caption & Word Timing):** Menghasilkan timestamp per-kata (`assets/vo/words.json`) dari VO user untuk sinkronisasi *subtitle pill* 2–4 kata, highlight kata kunci, *counter roll-up*, transisi scene, dan SFX. Prioritaskan **`faster-whisper`** (akurat untuk Bahasa Indonesia) atau **`@remotion/install-whisper-cpp`** (native Remotion). *(HyperFrames tidak digunakan agar tidak tumpang tindih dengan Remotion.)*
-- **Remotion (React + TypeScript):** Rendering deterministik `1080×1920`, parallax, 2.5D camera, SVG charts/radar, *word-synced* captions, dan trademark outro 4.00s.
-- **Node.js:** Orkestrasi proyek, pemrosesan metadata `timeline.json` dari `words.json`, optimasi aset.
-- **FFmpeg:** *Audio mixing*, automasi ducking BGM + SFX + VO, *loudnorm* (`-14 LUFS`), grading/overlay ringan, dan ekspor final MP4 (`H.264`, `yuv420p`).
+## 8. Pipeline Teknis (Lean & Zero-Overlap)
+- **Stack Utama:** **Whisper (`faster-whisper`) + `rembg` (Pillow) + Remotion + Node.js + FFmpeg**.
+- **`rembg` + Pillow:** Ekstraksi cutout PNG transparan (`public/cutouts/`) agar komposisi layer bebas dari kotak latar foto.
+- **Remotion:** Render `1080×1920` (dengan chunk ~500 frame `--muted --image-format=jpeg` pada VM CPU lalu concat + mux audio di FFmpeg), inspeksi still frame lebih dulu sebelum render final.
+- **FFmpeg & Delivery:** Mixing BGM/SFX + `loudnorm -14 LUFS`, encoding H.264 `yuv420p` `-movflags +faststart`, lalu unggah hasil final ke Google Drive / Project Resources.
 - **Struktur Proyek Standar:**
-  `assets/vo/` (termasuk `words.json`), `assets/photos/`, `assets/logos/`, `assets/sfx/`, `assets/bgm/`, `src/scenes/`, `src/components/`, `timeline.json`, `out/final.mp4`.
+  `assets/vo/` (`words.json`), `assets/photos/`, `assets/logos/`, `assets/sfx/`, `assets/bgm/`, `public/cutouts/`, `src/scenes/`, `src/components/`, `src/data/timeline.ts`, `out/final.mp4`.
