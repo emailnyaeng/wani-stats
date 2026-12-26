@@ -95,9 +95,10 @@
 
 ---
 
-## 8. Pipeline Teknis (Otonom)
-- **Remotion (React + TypeScript):** Rendering deterministik `1080×1920`, parallax, 2.5D camera, SVG charts/radar, *word-synced* captions.
-- **Node.js:** Orkestrasi proyek, pemrosesan metadata timeline JSON, optimasi aset.
+## 8. Pipeline Teknis (Otonom — Lean & Zero-Overlap)
+- **Whisper (Auto-Caption & Word Timing):** Menghasilkan timestamp per-kata (`assets/vo/words.json`) dari VO user untuk sinkronisasi *subtitle pill* 2–4 kata, highlight kata kunci, *counter roll-up*, transisi scene, dan SFX. Prioritaskan **`faster-whisper`** (akurat untuk Bahasa Indonesia) atau **`@remotion/install-whisper-cpp`** (native Remotion). *(HyperFrames tidak digunakan agar tidak tumpang tindih dengan Remotion.)*
+- **Remotion (React + TypeScript):** Rendering deterministik `1080×1920`, parallax, 2.5D camera, SVG charts/radar, *word-synced* captions, dan trademark outro 4.00s.
+- **Node.js:** Orkestrasi proyek, pemrosesan metadata `timeline.json` dari `words.json`, optimasi aset.
 - **FFmpeg:** *Audio mixing*, automasi ducking BGM + SFX + VO, *loudnorm* (`-14 LUFS`), grading/overlay ringan, dan ekspor final MP4 (`H.264`, `yuv420p`).
 - **Struktur Proyek Standar:**
-  `assets/vo/`, `assets/photos/`, `assets/logos/`, `assets/sfx/`, `assets/bgm/`, `src/scenes/`, `src/components/`, `timeline.json`, `out/final.mp4`.
+  `assets/vo/` (termasuk `words.json`), `assets/photos/`, `assets/logos/`, `assets/sfx/`, `assets/bgm/`, `src/scenes/`, `src/components/`, `timeline.json`, `out/final.mp4`.

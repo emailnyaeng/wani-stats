@@ -2,7 +2,7 @@
 
 Pilot project **guideline resmi, sistem visual *Cyber Acid*, dan custom AI skill** untuk produksi konten video motion grafis edukasi & hiburan **niche sepak bola** (fakta unik, sejarah, taktik, statistik, head-to-head, dan klasemen) dengan cakupan **Surabaya, Indonesia, dan Dunia**.
 
-Dibangun dengan pipeline ramping tanpa tumpang tindih: **Remotion + Node.js + FFmpeg**, disinkronkan dengan *Voice Over (VO)* yang disediakan oleh kreator.
+Dibangun dengan pipeline ramping tanpa tumpang tindih: **Whisper + Remotion + Node.js + FFmpeg**, disinkronkan presisi per-kata dengan *Voice Over (VO)* yang disediakan oleh kreator.
 
 ---
 

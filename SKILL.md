@@ -1,6 +1,6 @@
 ---
 name: wani-stats
-description: End-to-end production guideline and technical workflow for WaniCoded (@wanicoded) — high-contrast Cyber Acid football educational motion graphic videos (facts, history, tactics, stats, H2H, standings) for Surabaya, Indonesia, and world football using Remotion, Node.js, and FFmpeg with user-provided VO.
+description: End-to-end production guideline and technical workflow for WaniCoded (@wanicoded) — high-contrast Cyber Acid football educational motion graphic videos (facts, history, tactics, stats, H2H, standings) for Surabaya, Indonesia, and world football using Remotion, Node.js, FFmpeg, and Whisper with user-provided VO.
 ---
 # WaniCoded (`@wanicoded`) — Official Production Skill (`wani-stats`)
 
@@ -82,9 +82,10 @@ Official guideline for producing **9:16 vertical** educational & entertaining fo
   2. **Kinetic Typography & Narrative/Data Blocking** as the main hero layer.
 
 ## 9. Technical Pipeline (Lean & Zero-Overlap)
-- **Primary Engine:** **Remotion (React + TypeScript) + Node.js + FFmpeg**. *(HyperFrames intentionally excluded to avoid framework overlap — Remotion covers 100% of our reusable 10-layout series templates and trademark outro.)*
+- **Primary Stack:** **Whisper + Remotion (React + TypeScript) + Node.js + FFmpeg**. *(HyperFrames intentionally excluded to avoid framework overlap — Remotion covers 100% of our reusable 10-layout series templates and trademark outro.)*
+- **Whisper (Auto-Caption & Word Timing):** Generate accurate word-level timestamps (`assets/vo/words.json`) from the user's VO to drive 2–4 word subtitle pills, keyword highlights, counter roll-ups, camera punches, and SFX placement. Prefer **`faster-whisper`** (fast & accurate for Bahasa Indonesia football terms) or **`@remotion/install-whisper-cpp`** (native Remotion helper).
 - **Remotion:** Deterministic `1080×1920` rendering for all 10 layouts, parallax, 2.5D camera sweeps, SVG telemetry/radar/pitch animations, beat-synced subtitles, and the 4s CRT terminal outro.
-- **Node.js:** Project orchestration, timeline JSON generation/validation, VO timestamp alignment, and batch rendering scripts.
+- **Node.js:** Project orchestration, timeline JSON generation/validation from `words.json`, and batch rendering scripts.
 - **FFmpeg:** Audio mixing, dynamic BGM ducking envelope, SFX placement, `loudnorm` (`-14 LUFS`), image grading, and final MP4 encoding (`H.264`, `yuv420p`).
 - **Standard Folder Structure:**
-  `assets/vo/`, `assets/photos/`, `assets/logos/`, `assets/sfx/`, `assets/bgm/`, `src/scenes/`, `src/components/`, `timeline.json`, `out/final.mp4`.
+  `assets/vo/` (including `words.json`), `assets/photos/`, `assets/logos/`, `assets/sfx/`, `assets/bgm/`, `src/scenes/`, `src/components/`, `timeline.json`, `out/final.mp4`.
