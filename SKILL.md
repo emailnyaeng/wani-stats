@@ -48,12 +48,29 @@ Official guideline for producing **9:16 vertical** educational & entertaining fo
 9. **Authority Portrait + Compact Form Grid:** Upper 55% portrait fading smoothly into dark + crest at transition seam + bold title + symmetrical 2-row grid of compact result chips (competition tag + opponent crest + color-coded score strip). *(Use for unbeaten runs, last 5–10 match form, tournament journeys.)*
 10. **Giant Title Behind Hero + Borderless Table:** Super-tall condensed title behind subject's head/arm + borderless floating table (`#`, crest, name, right-aligned stat). Highlight **ONLY the 1 focus row** with a solid accent bar. *(Use for league standings, top scorers, FIFA rankings, all-time lists.)*
 
-## 5. Motion & Camera Rules
-- **Parallax Layering:** Distinct scroll/drift multipliers — background (`0.3×`), giant numerals/watermarks (`0.6×`), subject cutout (`1.0×`), foreground telemetry/vectors (`1.25×`).
-- **Smooth Zoom In / Out:** Subtle Ken Burns (`1.0 → 1.08`) or targeted zoom-in toward a photo hotspot, tactical zone, or key stat.
+## 4B. Mandatory Semantic Motion Icons & Visual Metaphors
+- **Never rely solely on the main photo.** Always pair key concepts, stats, and narration beats with **animated SVG icons, vector illustrations, or expressive kinetic typography** matching the scene's core meaning (e.g., use `lucide-react` / custom crisp SVGs + Remotion animation):
+  - *Juara / Trofi / Era Emas:* Animated **Trophy / Crown / Star** (`#D4AF37` gold gleam/shine sweep).
+  - *Gol / Tembakan / Akurasi:* **Football / Target Reticle / Net ripple**.
+  - *Kecepatan / Momentum / Pressing:* **Lightning Bolt / Speedometer / Directional Chevrons**.
+  - *Kartu / Pelanggaran / Kontroversi:* **3D Flipping Red/Yellow Card**, **Whistle**, **Warning Triangle**.
+  - *Cedera / Fisik:* **Medical Cross / ECG Heartbeat Line**.
+  - *Waktu / Menit Krusial:* **Animated Stopwatch / Ticking Clock**.
+  - *Rekor / Kenaikan / Penurunan:* **Draw-on Rising/Falling Trend Arrow**, **Flame**, **Rank Badge**.
+  - *Lokasi / Stadion / Sejarah:* **Map Pin / Compass / Stadium Silhouette / Archive Stamp**.
+- **No-Photo Scene Standard:** Whenever a narration beat has **no photo**, do NOT leave an empty dark frame. Make **bold kinetic typography + semantic motion icon(s) + subtle data micro-graphics** the main hero so the screen stays visually rich and engaging.
+
+## 5. Creative Motion, Camera & Narrative Pacing Rules
+- **Parallax Layering:** Distinct scroll/drift multipliers — background (`0.3×`), giant numerals/watermarks (`0.6×`), subject cutout (`1.0×`), foreground telemetry/vectors/icons (`1.25×`).
+- **Smooth Zoom In / Out:** Subtle Ken Burns (`1.0 → 1.08`) or targeted zoom-in toward a photo hotspot, tactical zone, icon, or key stat.
 - **2.5D / 3D Camera Moves:** Animate CSS/Remotion `perspective`, `rotateX`, `rotateY`, and `translateZ` across flat 2D layers/images to inspect data dynamically without needing 3D models.
-- **Broadcast Springs:** Crisp, energetic motion (`spring({ damping: 14, stiffness: 140 })`), avoid sluggish linear easing for reveals.
-- **VO Synchronization:** Align scene transitions, counter roll-ups, radar draws, forensic lines, and subtitle highlights directly to VO timing beats.
+- **Creative Micro-Motion (Zero Static Slides):** Every scene must stay alive with purposeful motion — SVG stroke draw-ons (`stroke-dashoffset`), odometer number roll-ups, shine sweeps across trophy/gold badges, card flips, pulsing target rings, subtle radar sweeps, or light film grain/ambient particle drift.
+- **Broadcast Springs & Easing:** Crisp, energetic motion (`spring({ damping: 14, stiffness: 140 })`) for key reveals; smooth ease-out curves for camera drifts; avoid sluggish linear motion.
+- **Narrative-Matched Pacing (Dynamic Rhythm):**
+  - **Hook / Hype / Fakta Mengejutkan:** Fast pace (1.5–2.5s per visual beat), punchy zooms, crisp pops/glitches.
+  - **Taktik / Penjelasan Data:** Medium steady pace (3–5s), clean sequential draw-ons so viewers can digest lines & numbers effortlessly.
+  - **Sejarah / Momen Emosional / Klimaks:** Slower dramatic pace, gentle push-in, subtle light sweep, and brief visual breathing room right before the payoff.
+- **VO Synchronization:** Align every scene transition, icon pop, counter roll-up, radar draw, forensic line, and subtitle highlight directly to VO timing beats (`words.json`).
 
 ## 6. Intro Policy & Trademark Outro Bumper ("Terminal Shutdown" ≤ 4.0s)
 - **No Fixed Intro:** Opening seconds always depend on the episode's narrative hook.

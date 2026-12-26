@@ -54,12 +54,31 @@
 
 ---
 
-## 5. Aturan Animasi & Kamera (Motion System)
-- **Parallax Layering:** Background (`0.3×`), angka/watermark raksasa (`0.6×`), cutout subjek (`1.0×`), garis data/telemetry depan (`1.25×`).
-- **Smooth Zoom In / Zoom Out:** *Ken Burns* halus (`1.0 → 1.08`) atau *focus punch-in* ke detail foto, angka kunci, atau area taktik yang sedang disebut VO.
+## 4B. Wajib Motion Icon & Metafora Visual (Pendamping Foto)
+- **Jangan hanya mengandalkan foto utama.** Setiap konsep penting dalam data atau narasi wajib ditemani **ikon SVG bergerak, ilustrasi vektor, atau tipografi kinetik** sesuai inti kalimat:
+  - *Juara / Trofi / Era Emas:* **Trofi / Mahkota / Bintang** dengan efek *gold gleam* (`#D4AF37`).
+  - *Gol / Tembakan / Akurasi:* **Bola / Target Reticle / Riak Jaring**.
+  - *Kecepatan / Momentum / Pressing:* **Petir / Speedometer / Chevron Arah**.
+  - *Kartu / Pelanggaran / Kontroversi:* **Kartu Merah/Kuning Flip 3D**, **Peluit**, **Segitiga Peringatan**.
+  - *Cedera / Fisik:* **Palang Medis / Garis Detak Jantung (ECG)**.
+  - *Waktu / Menit Krusial:* **Stopwatch / Jam Berdetak**.
+  - *Rekor / Tren:* **Panah Naik/Turun Draw-On**, **Api**, **Badge Peringkat**.
+  - *Lokasi / Stadion / Sejarah:* **Pin Peta / Kompas / Siluet Stadion / Stempel Arsip**.
+- **Standar Scene Tanpa Foto:** Saat tidak ada foto, **tipografi kinetik + motion icon semantik + mikro-grafis data** wajib menjadi hero utama agar layar tetap hidup dan menarik.
+
+---
+
+## 5. Aturan Animasi Kreatif, Kamera & Pacing Narasi
+- **Parallax Layering:** Background (`0.3×`), angka/watermark raksasa (`0.6×`), cutout subjek (`1.0×`), garis data/telemetry/ikon depan (`1.25×`).
+- **Smooth Zoom In / Zoom Out:** *Ken Burns* halus (`1.0 → 1.08`) atau *focus punch-in* ke detail foto, angka kunci, ikon, atau area taktik yang sedang disebut VO.
 - **2.5D / 3D Camera Moves:** Gunakan `perspective`, `rotateX`, `rotateY`, dan `translateZ` pada layer 2D (foto, tabel, lapangan) untuk efek bedah data yang dinamis tanpa wajib aset 3D berat.
+- **Mikro-Animasi Kreatif (Anti-Slide Statis):** Tiap scene wajib hidup dengan *SVG draw-on* (`stroke-dashoffset`), *odometer counter roll-up*, kilau emas pada trofi, flip kartu, *pulse* titik target, *radar sweep*, dan *film grain* halus.
 - **Easing & Spring:** Gerak *snappy* dan responsif (`spring({ damping: 14, stiffness: 140 })`), hindari *linear* kaku pada kemunculan elemen.
-- **Sync ke VO:** Tiap perubahan angka (*counter roll-up*), *highlight* kata, garis siku, dan pergantian layout mengikuti ritme narasi.
+- **Pacing Dinamis Sesuai Narasi:**
+  - **Hook / Hype / Fakta Mengejutkan:** Cepat (1.5–2.5s per beat visual), zoom cepat, *pop/glitch* tajam.
+  - **Taktik / Penjelasan Data:** Sedang & stabil (3–5s), kemunculan berurutan agar angka & garis mudah dicerna.
+  - **Sejarah / Emosional / Klimaks:** Lebih lambat & dramatis, *push-in* halus, sapuan cahaya, dan ruang napas singkat sebelum *payoff*.
+- **Sync ke VO:** Tiap perubahan angka, kemunculan ikon, *highlight* kata, garis siku, dan pergantian layout mengikuti ritme `words.json`.
 
 ---
 
